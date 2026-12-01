@@ -11,6 +11,14 @@ public class SoundLibrary
     public static AudioClip[] SwordSlashes => Resources.LoadAll<AudioClip>("Sounds/SwordSlashes");
     public static AudioClip[] ShieldBlocks => Resources.LoadAll<AudioClip>("Sounds/ShieldBlock");
 
+
+
+    // Звуки меню
+    public static AudioClip[] HoverButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonSelect");
+    public static AudioClip[] ClickButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonPressed");
+
+
+
     /// <summary> Возвращает рандомный звук из выбранного массива звуков </summary>
     public static AudioClip GetRandom(AudioClip[] clips)
     {

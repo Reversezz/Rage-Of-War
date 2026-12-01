@@ -1,7 +1,14 @@
 fileFormatVersion: 2
 guid: 9ee3751895b69084d8e785d402243c60
+AssetOrigin:
+  serializedVersion: 1
+  productId: 176906
+  packageName: 
+  packageVersion: 1.3.0
+  assetPath: Assets/Scenes/Player/Map Assets/Props/Branches/Models/UNS_Branch.fbx
+  uploadId: 964150
 ModelImporter:
-  serializedVersion: 24501
+  serializedVersion: 24600
   internalIDToNameTable: []
   externalObjects:
   - first:
@@ -10,7 +17,7 @@ ModelImporter:
       name: Lit
     second: {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
   materials:
-    materialImportMode: 0
+    materialImportMode: 2
     materialName: 0
     materialSearch: 2
     materialLocation: 1
@@ -48,6 +55,8 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
@@ -121,17 +130,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 176906
-  packageName: "\0ltimate Nature \n\0\x02\0Star1.3"
-  packageVersion: 1.3.0
-  assetPath: Assets/Scenes/Player/Map Assets/Props/Branches/Models/UNS_Branch.fbx
-  uploadId: 964150
-AssetOrigin:
-  serializedVersion: 1
-  productId: 176906
-  packageName: "Ultimate Nature \u2013 Starter"
-  packageVersion: 1.3.0
-  assetPath: Assets/Scenes/Player/Map Assets/Props/Branches/Models/UNS_Branch.fbx
-  uploadId: 964150

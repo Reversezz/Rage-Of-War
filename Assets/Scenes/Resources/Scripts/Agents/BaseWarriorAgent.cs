@@ -141,10 +141,19 @@ public abstract class BaseWarriorAgent : BaseAgent
 
     // Рабочие поля
     public Vector3 Position;
+    public float Speed
+    {
+        get
+        {
+            Vector3 v = _characterController.velocity;
+            return new Vector3(v.x, 0f, v.z).magnitude;
+        }        
+    }
 
     // Флаг, чтобы агент знали, можно ли начинать новый замах
     protected bool IsReadyTriggered = false;
 
+    private CharacterController _characterController;
     private Equipment BW_Equipment;
     private bool _isGotEquipmentComponent;
 
@@ -155,6 +164,7 @@ public abstract class BaseWarriorAgent : BaseAgent
         Dead += OnDead;
 
         Animator = GetComponent<Animator>();
+        _characterController = GetComponent<CharacterController>();
         _isGotEquipmentComponent = TryGetComponent(out BW_Equipment);
     }
 

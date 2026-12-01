@@ -80,7 +80,6 @@ public class PlayerAgent : BaseWarriorAgent
     protected override void OnDie()
     {
         base.OnDie();
-        controller = null;
     }
 
     protected override void Start()
