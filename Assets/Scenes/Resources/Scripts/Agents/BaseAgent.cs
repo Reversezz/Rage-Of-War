@@ -36,7 +36,6 @@ public abstract class BaseAgent : MonoBehaviour
         _agentsList?.Remove(this);
     }
 
-
     // - - -  ЖИЗНЬ И СМЕРТЬ  - - -    
     public event Action Die;
     public event Action Dead;
@@ -69,17 +68,16 @@ public abstract class BaseAgent : MonoBehaviour
         Health = 200;
     }
 
-    // Список агентов
+    // Список агентов (статичные свойства, чтоб можно было откуда угодно узнать, сколько агентов на поле)
     private static readonly List<BaseAgent> _agentsList = new();
-    public List<BaseAgent> AllAgents => _agentsList;
+    public static List<BaseAgent> AllAgents => _agentsList;
+    public static List<BaseAgent> GetActiveAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Active).ToList<BaseAgent>();
+    public static List<BaseAgent> GetDeadAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Killed).ToList<BaseAgent>();
 
-    public List<BaseAgent> GetActiveAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Active).ToList<BaseAgent>();
-    public List<BaseAgent> GetDeadAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Killed).ToList<BaseAgent>();
 
 
-    // Аниматор нужен базовому классу для вызова триггеров
+    // Аниматор нужен BaseWarriorAgent для вызова триггеров
     protected Animator Animator;
-
 
     // Базовые наследуемые свойства
     public Gravity AgentGravity { get; protected set; }    
@@ -107,6 +105,8 @@ public abstract class BaseAgent : MonoBehaviour
             Die?.Invoke();
             return;
         }
+
+
     }
 
     /// <summary>

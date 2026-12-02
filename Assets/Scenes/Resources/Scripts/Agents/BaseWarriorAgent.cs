@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -46,6 +47,42 @@ public abstract class BaseWarriorAgent : BaseAgent
 
     public abstract Team Team { get; }
     public abstract Equipment Equipment { get; }
+
+
+    // - - -  ПОБЕДА (команда агента осталась последней) - - - 
+    public event Action MyTeamWon;
+
+    public int GetTeammatesCount
+    {
+        get
+        {
+            int count = 0;
+            foreach (var agent in GetActiveAgents)
+            {
+                if (this.Team == ((BaseWarriorAgent)agent).Team)
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
+
+    public int GetEnemyCount
+    {
+        get
+        {
+            int count = 0;
+            foreach (var agent in GetActiveAgents)
+            {
+                if (this.Team != ((BaseWarriorAgent)agent).Team)
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
 
     /// <summary> Если агент — игрок </summary>
     public bool IsPlayer
@@ -150,6 +187,8 @@ public abstract class BaseWarriorAgent : BaseAgent
         }        
     }
 
+    private bool IsWon = false;
+
     // Флаг, чтобы агент знали, можно ли начинать новый замах
     protected bool IsReadyTriggered = false;
 
@@ -199,6 +238,12 @@ public abstract class BaseWarriorAgent : BaseAgent
         {
             HealthChanged?.Invoke(Health);
             FixedHP = Health;
+        }
+
+        if (!IsWon && GetEnemyCount == 0)
+        {
+            IsWon = true;
+            MyTeamWon?.Invoke();
         }
     }
 
