@@ -224,7 +224,7 @@ public abstract class BaseWarriorAgent : BaseAgent
 
         FixedHP = Health;
     }
-
+    
     protected string CurrentAnimName = string.Empty;
     private int FixedHP;
     protected override void OnTick(float dt)
@@ -247,9 +247,10 @@ public abstract class BaseWarriorAgent : BaseAgent
         }
     }
 
+    
 
     // --- ОБРАБОТЧИКИ СОБЫТИЙ ОРУЖИЯ ---
-    
+
     /// <summary> Срабатывает при изменении количества ХП у агента. </summary>
     public event Action<float> HealthChanged;
 
@@ -406,4 +407,4 @@ public abstract class BaseWarriorAgent : BaseAgent
             }
         }
     }
-}
+}   

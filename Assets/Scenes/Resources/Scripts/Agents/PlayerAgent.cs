@@ -32,7 +32,7 @@ public class PlayerAgent : BaseWarriorAgent
 
     [Header("Camera")]
     public Transform playerCameraTarget;
-    [Range(0f, 0.4f)] public float MouseSensitivity = 0.1f;
+    public float MouseSensitivity;
     public float TopClamp = 30f;
     public float BottomClamp = -20f;
 
@@ -86,6 +86,9 @@ public class PlayerAgent : BaseWarriorAgent
     {
         base.Start(); // Подписки на оружие из BaseWarriorAgent
         _cinemachineTargetYaw = playerCameraTarget.eulerAngles.y;
+
+        // сенса из настроек
+        MouseSensitivity = MenuSettings.MouseSensitivityValue / 10; 
     }
 
     private AttackDirection _validAttackDirection = AttackDirection.None;

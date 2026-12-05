@@ -1,4 +1,5 @@
 ﻿using Unity.VectorGraphics;
+using UnityEditor;
 using UnityEngine;
 
 public class SoundLibrary
@@ -14,8 +15,12 @@ public class SoundLibrary
 
 
     // Звуки меню
-    public static AudioClip[] HoverButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonSelect");
-    public static AudioClip[] ClickButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonPressed");
+    public static AudioClip MenuMusic1 => Resources.LoadAll<AudioClip>("Sounds/Menu/Music")[0];
+    public static AudioClip MenuMusic2 => Resources.LoadAll<AudioClip>("Sounds/Menu/Music")[1];
+
+    public static AudioClip HoverButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonSelect")[0];
+    public static AudioClip ClickButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonPressed")[0];
+    public static AudioClip SliderMoveSound => Resources.LoadAll<AudioClip>("Sounds/Menu/SliderMove")[0];
 
 
 

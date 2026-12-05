@@ -32,6 +32,6 @@ public class BattleSceneController : MonoBehaviour
     private IEnumerator ReturnToMenu(float delayTime)
     {
         yield return new WaitForSecondsRealtime(delayTime);
-        SceneManager.LoadScene("RageOfWarMenu");
+        SceneManager.LoadScene(RWScene.RageOfWarMenu);
     }
 }

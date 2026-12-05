@@ -1,0 +1,21 @@
+﻿<RWMenu>
+	
+	<GeneralSettings> 
+		<Screen> 1920x1080 </Screen> <!-- dropdown --> 
+		<Language strValue="Russian"/> <!-- button, открывающая новое окно, выбор языка закрывает его --> 
+	</GeneralSettings>
+
+	<GameSettings>
+		<MouseSensitivity floatValue="0.5"/> <!-- slider (0..1) --> 
+		<FrendlyDamage boolValue="true"/> <!-- toggle --> 
+	</GameSettings>
+
+	<VolumeSettings>
+		<GeneralVolume intValue="100"/> <!-- slider (0..100) -->
+		<EffectsVolume intValue="100"/> <!-- slider (0..100) --> 
+		<MusicVolume intValue="100"/> <!-- slider (0..100) -->
+
+		<ButtonSounds boolValue="true"/> <!-- toggle --> 
+	</VolumeSettings>
+
+</RWMenu>
