@@ -1,51 +1,87 @@
-﻿using TMPro;
+﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Нужно прикрепить лишь TeamInfoUI.
 public class MenuTeamSettings : MonoBehaviour
 {
-    [SerializeField] private Image _teamResultColor;
-    public Image TeamResultColor // для автоматического заполнения
+    // Само TeamInfoUI хранилище (объект) для UI элементов
+    public GameObject GameObject => _teamInfoUI.transform.gameObject;
+
+    // Корневой Empty элемент со всеми UI компонентами команды и её данными.
+    [SerializeField] private TeamInfoUI _teamInfoUI;
+    public TeamInfoUI TeamInfoUI => _teamInfoUI;
+
+    public RectTransform ThisRectTransform => this.gameObject.GetComponent<RectTransform>();
+
+    // Кнопки добавление и удаление
+    [SerializeField] private RectTransform _plus_minus;
+    [SerializeField] private GameObject _minus;
+
+
+    private List<TeamInfoUI> _teamsList = new List<TeamInfoUI>();
+
+    private void Start()
     {
-        get => _teamResultColor;
-        set => _teamResultColor = value;
+        _teamsList.Add(TeamInfoUI);
     }
 
-    public static Team Team => CreateTeamFromResultTeam(GetColorFromTeamSprite(Instance.TeamResultColor.sprite));
-
-    private static MenuTeamSettings Instance;
-    private MenuTeamSettings() => Instance = this;
-
-
-    private static Team CreateTeamFromResultTeam(Color color) => new Team(color);
-
-    private static Color GetColorFromTeamSprite(Sprite sprite)
+    private void FixedUpdate()
     {
-        switch (sprite.name)
-        {
-            case "team_BLUE": return RWTeam.Blue;
-            case "team_GREEN": return RWTeam.Green;
-            case "team_ORANGE": return RWTeam.Orange;
-            case "team_RED": return RWTeam.Red;
-            case "team_YELLOW": return RWTeam.Yellow;
-
-            default: return new Color(0f, 0f, 0f);
-        }
+        if (_teamsList?.Count > 1) _minus.SetActive(true);
+        else _minus.SetActive(false);
     }
 
+    // Сколько отступаем по оси Y
+    private const float SlotOffsetY = -114f;
+    private const float PlusMinusPanelOffsetY = -105f;
 
-    // Количество воинов (все элементы и статические свойства для доступа к информации извне)
-    [SerializeField] private Slider _warriorsCountSlider;
-    [SerializeField] private TMP_Text _warriorsCountUIValue;
 
-    public static Slider WarriorsCountSlider => Instance._warriorsCountSlider;
-    public static int WarriorsCountValue => (int)Instance._warriorsCountSlider.value;
-
-    /// <summary> Визуальное значение слайдера количества воинов в настройках команды. </summary>
-    public static string WarriorsCountUIValue
+    public void CreateNewTeamSlot()
     {
-        get => Instance._warriorsCountUIValue.text;
-        set { if (value == WarriorsCountValue.ToString()) Instance._warriorsCountUIValue.text = value; }
+        RectTransform newSlotPosition = (_teamsList.Count > 1) ?
+                                         _teamsList.LastOrDefault().GetComponent<RectTransform>() :
+                                         _teamsList.FirstOrDefault().GetComponent<RectTransform>();
+
+        RectTransform newPlusMinusPanelPosition = _plus_minus;
+              
+        newSlotPosition.position = new Vector3
+        (
+            newSlotPosition.position.x, 
+            newSlotPosition.position.y + SlotOffsetY, 
+            newSlotPosition.position.z
+        );
+
+        newPlusMinusPanelPosition.position = new Vector3
+        (
+            newPlusMinusPanelPosition.position.x,
+            newPlusMinusPanelPosition.position.y + PlusMinusPanelOffsetY,
+            newPlusMinusPanelPosition.position.z
+        );
+
+        // Создание объекта со смещением
+        Instantiate(GameObject, newSlotPosition.position, newSlotPosition.rotation, ThisRectTransform);
+
+        // Смещаем панель добавления/удаления новых команд
+        _plus_minus = newPlusMinusPanelPosition;
+    }
+
+    public void DeleteTeamSlot()
+    {
+        int lastElIndex = _teamsList.IndexOf(_teamsList.Last());
+        Destroy(_teamsList[lastElIndex]);
+
+        RectTransform newPlusMinusPanelPosition = _plus_minus;
+
+        newPlusMinusPanelPosition.position = new Vector3
+        (
+            newPlusMinusPanelPosition.position.x,
+            newPlusMinusPanelPosition.position.y - PlusMinusPanelOffsetY,
+            newPlusMinusPanelPosition.position.z
+        );
+
+        _plus_minus = newPlusMinusPanelPosition;
     }
 }
 

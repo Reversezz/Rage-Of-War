@@ -32,7 +32,7 @@ public class MenuController : MonoBehaviour
         MenuSettings.MusicVolumeSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
 
         // Подписки (настройка команды)
-        MenuTeamSettings.WarriorsCountSlider.onValueChanged.AddListener(OnWarriorsCountChanged);
+        TeamInfoUI.WarriorsCountSlider.onValueChanged.AddListener(OnWarriorsCountChanged);
     }
     
 
@@ -85,8 +85,8 @@ public class MenuController : MonoBehaviour
 
     public void OnWarriorsCountChanged(float value)
     {
-        if (IsVisualValueChanged(MenuTeamSettings.WarriorsCountUIValue, ((int)value).ToString())) PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
-        MenuTeamSettings.WarriorsCountUIValue = ((int)value).ToString();
+        if (IsVisualValueChanged(TeamInfoUI.WarriorsCountUIValue, ((int)value).ToString())) PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+        TeamInfoUI.WarriorsCountUIValue = ((int)value).ToString();
     }
 
     // Методы обработчики

@@ -31,7 +31,7 @@ public class MenuSettings : MonoBehaviour
 
 
     [Header("Настройки команд")]
-    [SerializeField] private List<Sprite> TeamColors;    
+    [SerializeField] private MenuTeamSettings _teamSettings;
 
 
 
@@ -42,6 +42,7 @@ public class MenuSettings : MonoBehaviour
 
     // - - -  НАСТРОЙКИ  - - -
 
+    public MenuTeamSettings TeamSettings => _teamSettings;
 
     // --- НАСТРОЙКИ ИГРЫ ---
 
