@@ -6,9 +6,6 @@ using UnityEngine.UI;
 // Нужно прикрепить лишь TeamInfoUI.
 public class MenuTeamSettings : MonoBehaviour
 {
-    // Само TeamInfoUI хранилище (объект) для UI элементов
-    public GameObject GameObject => _teamInfoUI.transform.gameObject;
-
     // Корневой Empty элемент со всеми UI компонентами команды и её данными.
     [SerializeField] private TeamInfoUI _teamInfoUI;
     public TeamInfoUI TeamInfoUI => _teamInfoUI;
@@ -19,6 +16,9 @@ public class MenuTeamSettings : MonoBehaviour
     [SerializeField] private RectTransform _plus_minus;
     [SerializeField] private GameObject _minus;
 
+
+
+    public static int LastNameNumeration = 1;
 
     private List<TeamInfoUI> _teamsList = new List<TeamInfoUI>();
 
@@ -61,7 +61,7 @@ public class MenuTeamSettings : MonoBehaviour
         );
 
         // Создание объекта со смещением
-        Instantiate(GameObject, newSlotPosition.position, newSlotPosition.rotation, ThisRectTransform);
+        Instantiate(TeamInfoUI, newSlotPosition.position, newSlotPosition.rotation, ThisRectTransform);
 
         // Смещаем панель добавления/удаления новых команд
         _plus_minus = newPlusMinusPanelPosition;

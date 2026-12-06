@@ -12,8 +12,6 @@ public class TeamInfoUI : MonoBehaviour
 
     public List<TeamInfoUI> Teams;
 
-    private int LastNameNumeration = 1;
-
     // TMP text команды. Надо при создании указывать нумерацию "Команда X", где X — цифра или число
     [SerializeField] private TMP_Text _teamName;
     public string TeamName // для автоматического заполнения (меняем только текст)
@@ -34,7 +32,7 @@ public class TeamInfoUI : MonoBehaviour
 
     private void Awake()
     {
-        TeamName = "Команда " + LastNameNumeration++; // инкремент увеличивает на 1 уже после создания имени;
+        TeamName = "Команда " + MenuTeamSettings.LastNameNumeration++; // инкремент увеличивает на 1 уже после создания имени;
         Teams.Add(this);
 
         if (Teams != null && Teams.Count > 1)
@@ -72,7 +70,11 @@ public class TeamInfoUI : MonoBehaviour
         }
     }
 
-    private void OnDestroy() => Teams.Remove(this);
+    private void OnDestroy() 
+    {
+        Teams.Remove(this);
+        MenuTeamSettings.LastNameNumeration--;
+    }
 
     public static Team Team => CreateTeamFromResultTeam(GetColorFromTeamSprite(Instance.TeamResultColor.sprite));
 
