@@ -43,12 +43,25 @@ public class Agent : BaseWarriorAgent
     [Header("Снаряжение")]
     [SerializeField] private Equipment _equipment;
 
+    [Header("Слух")]
+    [Tooltip("В стычке реагируем на бой другого врага, только если он ближе этого расстояния")]
+    [SerializeField] private float _engagedReactDistance = 3.5f;
+    [SerializeField] private float _investigateStopDistance = 2.5f;
+    [SerializeField] private float _hearingTurnSpeed = 6f;
+    private AgentHearing _hearing;
+
+    [Header("Поиск цели")]
+    [Tooltip("Доля от MoveSpeed, с которой агент бродит, пока у него нет цели")]
+    private AgentSearch _search;
+
+
     public override Team Team => (Team)_team;
     public override Equipment Equipment => _equipment;
 
     private CognitiveAbilities _agentCognitiveAbilities;
 
     private RayCast _rayCast;
+
 
     protected override void Awake()
     {
@@ -58,6 +71,9 @@ public class Agent : BaseWarriorAgent
 
         _locomotion = new AgentLocomotion(transform, controller, Animator);
         _footwork = new AgentFootwork();
+
+        _hearing = new AgentHearing();
+        _search = new AgentSearch(() => GetEnemyCount > 0);
 
         // Характеристики нужно создавать явно: до этого свойство было нулевой структурой
         _agentCognitiveAbilities = new CognitiveAbilities(_talentBonus);
@@ -75,10 +91,21 @@ public class Agent : BaseWarriorAgent
         base.OnDie();
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+
+        SoundLibrary.SoundWasPlayed += OnSoundHeard;
+        AttackedBy += OnAttackedBy;
+    }
 
     protected override void OnDisable()
     {
         base.OnDisable();
+
+        SoundLibrary.SoundWasPlayed -= OnSoundHeard;
+        AttackedBy -= OnAttackedBy;
+
         if (_rayCast != null) _rayCast.OnRaycastHit -= Agent_OnRaycastHit;
     }
 
@@ -175,10 +202,12 @@ public class Agent : BaseWarriorAgent
         if (TargetAgent == null)
         {
             distance = 0f;
-            MovementControlFlags = MovementControlFlags.Idle;
-            _locomotion.Tick(dt, MovementControlFlags.Idle, transform.forward, gravityY);
+            Investigate(dt, gravityY);
             return;
         }
+
+        _hearing.Cancel();
+        _search.Reset();
 
         Vector3 toTarget = TargetAgent.transform.position - transform.position;
         toTarget.y = 0f;
@@ -189,11 +218,105 @@ public class Agent : BaseWarriorAgent
         if (toTarget.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(toTarget);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, dt * 10f);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, dt * 16f);
         }
 
         _locomotion.Tick(dt, MovementControlFlags, direction, gravityY);
     }
+
+
+
+
+
+    // ======
+    //  СЛУХ
+    // ======
+
+    private void OnSoundHeard(SoundLibrary.SoundType type, BaseWarriorAgent source)
+    {
+        if (IsDead || source == null || source == this) return;
+
+        bool deathSound = type == SoundLibrary.SoundType.DeathScream || type == SoundLibrary.SoundType.FallToGround;
+
+        // Свои и мёртвые не интересны. Исключение: крики смерти и падение (даже союзник за спиной — повод оглянуться)
+        if (!deathSound && (source.IsDead || source.Team == Team)) return;
+
+        Vector3 toSource = source.transform.position - transform.position;
+        toSource.y = 0f;
+        float distance = toSource.magnitude;
+
+        // 1f = 1 метр: слышим только в радиусе звука
+        if (distance > SoundLibrary.GetSoundVolumeFromHisType(type)) return;
+
+        // Источник в зоне зрения — им займётся RayCast
+        bool inView = distance <= _rayCast.ViewDistance
+                   && Vector3.Angle(transform.forward, toSource) <= _rayCast.ViewAngle * 0.5f;
+        if (inView) return;
+
+        // Шаги можно и не заметить; бой и крики слышно всегда
+        if (type == SoundLibrary.SoundType.Footstep && Random.value > _agentCognitiveAbilities.Perception / 100f) return;
+
+        // Уже в бою: звуки не отвлекают, спину врагу не подставляем. Ударят — сработает OnAttackedBy
+        if (TargetAgent != null) return;
+
+        Log($"услышал {type} на {distance:F1} м, иду проверить");
+        _hearing.Hear(source.transform.position, RollReactionTime());
+    }
+
+    private void SwitchTarget(BaseWarriorAgent newTarget)
+    {
+        TargetAgent = newTarget;
+        EndDefense();                          // старые решения защиты относились к прошлому врагу
+        StartAttackCooldown(0.3f);
+        if (IsReadyTriggered) ReleaseAttack(); // как в LoseTarget: не зависаем в замахе
+    }
+
+    /// <summary> Нет цели. Приоритет: звук → осмотр местности → стоим (врагов не осталось). </summary>
+    private void Investigate(float dt, float gravityY)
+    {
+        MovementControlFlags = MovementControlFlags.Idle;
+        Vector3 forward = transform.forward;
+
+        if (_hearing.Tick(dt))
+        {
+            // Услышал: идём к источнику (код как раньше)
+            _search.Reset();
+
+            Vector3 toPoint = _hearing.Point - transform.position;
+            toPoint.y = 0f;
+            float dist = toPoint.magnitude;
+
+            if (dist <= _investigateStopDistance)
+            {
+                _hearing.Cancel(); // дошли, никого не нашли
+            }
+            else
+            {
+                Vector3 dir = toPoint / dist;
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), dt * _hearingTurnSpeed);
+
+                if (Vector3.Angle(transform.forward, dir) < 25f)
+                    MovementControlFlags = dist >= 7f ? MovementControlFlags.RunForward : MovementControlFlags.MoveForward;
+
+                forward = dir;
+            }
+        }
+        else if (!_hearing.IsActive)
+        {
+            // Звуков нет и цели нет: осматриваемся (или стоим, если враги кончились)
+            _search.Tick(dt);
+
+            MovementControlFlags = _search.Flags;
+            _locomotion.MoveSpeed = MoveSpeed; // медленно; Movement вернёт скорость на следующем тике
+
+            if (_search.TurnSpeed != 0f) transform.Rotate(0f, _search.TurnSpeed * dt, 0f);
+            forward = transform.forward;
+        }
+        // иначе: слышал звук, но ещё «осознаёт» его (реакция), просто замирает
+
+        _locomotion.Tick(dt, MovementControlFlags, forward, gravityY);
+    }
+
 
 
 
@@ -381,9 +504,17 @@ public class Agent : BaseWarriorAgent
     /// <summary> Шанс решить «успею ударить первым» вместо блока. </summary>
     public float CounterGambleChance => Mathf.Lerp(0.35f, 0.03f, _agentCognitiveAbilities.Composure);
 
-    private void Log(string message)
+
+    /// <summary> Меня бьют. Если это не мой текущий враг, значит бьют в спину (или из слепой зоны). </summary>
+    private void OnAttackedBy(BaseWarriorAgent attacker)
     {
-        if (_debugDefense) Debug.Log($"[{name}] {message}");
+        if (IsDead || attacker == null || attacker.IsDead || attacker.Team == Team) return;
+        if (attacker == TargetAgent) return;
+
+        if (TargetAgent == null) { TargetAgent = attacker; _hearing.Cancel(); return; }
+
+        Log($"меня бьёт {attacker.name}");
+        if (Random.value > 0.5f) SwitchTarget(attacker);
     }
 
 
@@ -525,5 +656,18 @@ public class Agent : BaseWarriorAgent
         _validAttackDirection = direction;
         ReadyAttack(direction);
         return IsReadyTriggered; // ReadyAttack ставит флаг, только если триггер валиден
+    }
+
+
+
+
+
+
+
+    // ==== ЛОГ ====
+    
+    private void Log(string message)
+    {
+        if (_debugDefense) Debug.Log($"[{name}] {message}");
     }
 }

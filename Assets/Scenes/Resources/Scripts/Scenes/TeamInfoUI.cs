@@ -1,87 +1,96 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class TeamInfoUI : MonoBehaviour
 {
-    private static TeamInfoUI Instance;
-    private TeamInfoUI() => Instance = this;
+    /// <summary> Все команды в меню (общий список на всех). </summary>
+    public static readonly List<TeamInfoUI> Teams = new();
 
+    /// <summary> Любой слайдер количества бойцов сменил целое значение (для звука). </summary>
+    public static event Action<float> WarriorsCountChanged;
 
-    public List<TeamInfoUI> Teams;
-
-    // TMP text команды. Надо при создании указывать нумерацию "Команда X", где X — цифра или число
     [SerializeField] private TMP_Text _teamName;
-    public string TeamName // для автоматического заполнения (меняем только текст)
+    [SerializeField] private Image _teamResultColor;
+    [SerializeField] private List<Sprite> _teamColors;
+    [SerializeField] private Slider _warriorsCountSlider;
+    [SerializeField] private TMP_Text _warriorsCountUIValue;
+
+    //public List<EventCallback> allEventTriggerComponents;
+
+    private int _shownCount = -1;
+
+    // На случай отключённого Domain Reload: статика не должна переживать запуск
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { Teams.Clear(); WarriorsCountChanged = null; }
+
+    public string TeamName
     {
         get => _teamName.text;
-        set => _teamName.text = value; // как вариант: "Команда " + цифра_что_передаём_в_string_свойство.ToString();
-    }
-    [SerializeField] private Image _teamResultColor;
-    public Image TeamResultColor // для автоматического заполнения
-    {
-        get => _teamResultColor;
-        set => _teamResultColor = value;
+        set => _teamName.text = value;
     }
 
-    // Все цвета команд (в том числе из TeamSelector)
-    [SerializeField] private List<Sprite> _teamColors;
-    public List<Sprite> TeamColors => _teamColors;
+    public int WarriorsCount => (int)_warriorsCountSlider.value;
+
+    /// <summary> Текущий спрайт цвета. overrideSprite возвращает активный (override, а если его нет — обычный). </summary>
+    public Sprite CurrentSprite => _teamResultColor.overrideSprite;
+
+    /// <summary> Команда для спавна (сравнение идёт по цвету материала). </summary>
+    public Team GetTeam() => new Team(GetColorFromTeamSprite(CurrentSprite));
 
     private void Awake()
     {
-        TeamName = "Команда " + MenuTeamSettings.LastNameNumeration++; // инкремент увеличивает на 1 уже после создания имени;
         Teams.Add(this);
+        TeamName = "Команда " + Teams.Count;
 
-        if (Teams != null && Teams.Count > 1)
-        {
-            if (Teams.Count == 2)
-            {
-                var other = Teams.FirstOrDefault(x => !ReferenceEquals(x, this));
+        _warriorsCountSlider.onValueChanged.AddListener(OnCountChanged);
+        RefreshCountText();
 
-                // Если моя команда такого же цвета, что и у моего врага
-                if (other != null && other.TeamResultColor == this.TeamResultColor)
-                {
-                    // Цвет моей текущей команды (UI спрайт)
-                    Color myColor = GetColorFromTeamSprite(this.TeamResultColor.sprite);
-                    // Список свободных команд, не включая мою
-                    List<Color> teamsListWithoutMe = _teamColors.Select(c => GetColorFromTeamSprite(c)).Where(x => x != myColor).ToList();
 
-                    // Если я выше, то пусть он меняет цвет
-                    if (IsHigher(Teams, this, other)) other.TeamResultColor.sprite = GetSpriteFromTeamColor(teamsListWithoutMe[Random.Range(0, teamsListWithoutMe.Count)]);
-                    // Если я ниже, то я меняю цвет
-                    else this.TeamResultColor.sprite = GetSpriteFromTeamColor(teamsListWithoutMe[Random.Range(0, teamsListWithoutMe.Count)]);
-                }
-            }
-
-            // Не сработает в принципе, если команд меньше или равно 2-м.
-            else if (Teams.Count > 2)
-            {
-                // Если мой индекс последний
-                if (Teams.IndexOf(this) == Teams.IndexOf(Teams.Last()))
-                {
-                    Color myColor = GetColorFromTeamSprite(this.TeamResultColor.sprite);
-                    List<Color> teamsListWithoutMe = _teamColors.Select(c => GetColorFromTeamSprite(c)).Where(x => x != myColor).ToList();
-                    this.TeamResultColor.sprite = GetSpriteFromTeamColor(teamsListWithoutMe[Random.Range(0, teamsListWithoutMe.Count)]);
-                }                
-            }
-        }
+        // Первая команда остаётся с цветом из префаба, остальные берут свободный
+        if (Teams.Count > 1) PickFreeColor();
     }
 
-    private void OnDestroy() 
+    private void OnDestroy() => Teams.Remove(this);
+
+    private void OnCountChanged(float _)
     {
-        Teams.Remove(this);
-        MenuTeamSettings.LastNameNumeration--;
+        if (RefreshCountText()) WarriorsCountChanged?.Invoke(WarriorsCount);
     }
 
-    public static Team Team => CreateTeamFromResultTeam(GetColorFromTeamSprite(Instance.TeamResultColor.sprite));
+    /// <returns> true, если число на экране реально изменилось. </returns>
+    private bool RefreshCountText()
+    {
+        if (!(WarriorsCount == _shownCount))
+        {
+            _shownCount = WarriorsCount;
+            _warriorsCountUIValue.text = WarriorsCount.ToString();
+            return true;
+        }
+        return false;
+    }
 
-    private static Team CreateTeamFromResultTeam(Color color) => new Team(color);
+    private void PickFreeColor()
+    {
+        // Сравниваем по имени спрайта: надёжнее, чем по ссылке
+        var used = new HashSet<string>();
+        foreach (var team in Teams)
+            if (team != this && team.CurrentSprite != null) used.Add(team.CurrentSprite.name);
+
+        var free = _teamColors.Where(s => !used.Contains(s.name)).ToList();
+        if (free.Count == 0) return; // цвета кончились
+
+        _teamResultColor.overrideSprite = free[Random.Range(0, free.Count)];
+    }
 
     private static Color GetColorFromTeamSprite(Sprite sprite)
     {
+        if (sprite == null) return Color.black;
+
         switch (sprite.name)
         {
             case "team_BLUE":   return RWTeam.Blue;
@@ -89,41 +98,7 @@ public class TeamInfoUI : MonoBehaviour
             case "team_ORANGE": return RWTeam.Orange;
             case "team_RED":    return RWTeam.Red;
             case "team_YELLOW": return RWTeam.Yellow;
-
-            default: return new Color(0f, 0f, 0f);
+            default:            return Color.black;
         }
-    }
-
-    private static Sprite GetSpriteFromTeamColor(Color color)
-    {
-        if (color == null) return null;
-        foreach (var sprite in Instance._teamColors)
-        {
-            if (color == GetColorFromTeamSprite(sprite)) return sprite;
-        }
-        return null;
-    }
-
-    // Количество воинов (все элементы и статические свойства для доступа к информации извне)
-    [SerializeField] private Slider _warriorsCountSlider;
-    [SerializeField] private TMP_Text _warriorsCountUIValue;
-
-    public static Slider WarriorsCountSlider => Instance._warriorsCountSlider;
-    public static int WarriorsCountValue => (int)Instance._warriorsCountSlider.value;
-
-    /// <summary> Визуальное значение слайдера количества воинов в настройках команды. </summary>
-    public static string WarriorsCountUIValue
-    {
-        get => Instance._warriorsCountUIValue.text;
-        set { if (value == WarriorsCountValue.ToString()) Instance._warriorsCountUIValue.text = value; }
-    }
-
-    private static bool IsHigher<T>(List<T> list, T elementA, T elementB)
-    {
-        int indexA = list.IndexOf(elementA);
-        int indexB = list.IndexOf(elementB);
-
-        return !(indexA < 0 && indexB < 0) && indexA > indexB;
     }
 }
-

@@ -17,21 +17,17 @@ public abstract class BaseWarriorAgent : BaseAgent
 
     private void OnDead()
     {
-        // Отключаем зрение агента (на игроке не сработает, потому что на нём нет RayCast)
+        // Отключаем коллайдер агента
+        if (TryGetComponent(out CharacterController cc)) cc.enabled = false;
 
+        // Отключаем зрение агента (на игроке не сработает, потому что на нём нет RayCast)
         if (TryGetComponent(out RayCast r)) r.enabled = false;
 
         // Отключение коллайдеров оружия и щита агента
         SetColliderEnabled(Equipment.Weapon, value: false);
         SetColliderEnabled(Equipment.Shield, value: false);
 
-        if (TryGetComponent(out Animator a)) a.enabled = false;
-
-        // Отключаем коллайдер агента
-        if (TryGetComponent(out CharacterController cc)) cc.enabled = false;
-        
-        // Отключение самого себя
-        //this.enabled = false;
+        //if (TryGetComponent(out Animator a)) a.enabled = false;
 
         void SetColliderEnabled(Weapon weapon, bool value)
         {
@@ -254,6 +250,10 @@ public abstract class BaseWarriorAgent : BaseAgent
     /// <summary> Срабатывает при изменении количества ХП у агента. </summary>
     public event Action<float> HealthChanged;
 
+    /// <summary> Агента ударили (или он принял удар на щит). Аргумент: кто бьёт. </summary>
+    public event Action<BaseWarriorAgent> AttackedBy;
+
+
     private void Weapon_OnWeaponHit(AttackCollisionData attackCollisionData, bool IsNoValidBlockDamage)
     {
         if (attackCollisionData.Victim != null)
@@ -263,8 +263,13 @@ public abstract class BaseWarriorAgent : BaseAgent
             float damage = !IsNoValidBlockDamage ? attackCollisionData.DamageInfo.WeaponDamage 
                                                  : attackCollisionData.DamageInfo.WeaponDamage * 0.25f;
 
+            // Обработка удара
             victim.Health -= (int)damage;
-            victim.PlaySound(SoundLibrary.GetRandom(SoundLibrary.SwordSlashes), 2f);
+            victim.AttackedBy?.Invoke(attackCollisionData.Attacker);
+
+            // Обработка звука удара
+            victim.PlaySound(SoundLibrary.SwordSlash);
+            SoundLibrary.Emit(SoundLibrary.SoundType.SwordSlash, attackCollisionData.Attacker);
         }
     }
 
@@ -319,6 +324,7 @@ public abstract class BaseWarriorAgent : BaseAgent
         {
             Animator.SetTrigger(reboundTrigger);
             this.PlaySound(SoundLibrary.GetRandom(SoundLibrary.ShieldBlocks));
+            SoundLibrary.Emit(SoundLibrary.SoundType.ShieldBlock, this);
         }
     }
         

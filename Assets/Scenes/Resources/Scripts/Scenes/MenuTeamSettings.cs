@@ -1,87 +1,35 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
-// Нужно прикрепить лишь TeamInfoUI.
 public class MenuTeamSettings : MonoBehaviour
 {
-    // Корневой Empty элемент со всеми UI компонентами команды и её данными.
-    [SerializeField] private TeamInfoUI _teamInfoUI;
-    public TeamInfoUI TeamInfoUI => _teamInfoUI;
+    public const int MaxTeams = 5; // по числу цветов
 
-    public RectTransform ThisRectTransform => this.gameObject.GetComponent<RectTransform>();
-
-    // Кнопки добавление и удаление
-    [SerializeField] private RectTransform _plus_minus;
+    [SerializeField] private TeamInfoUI _teamPrefab;       // префаб из Project, не из сцены
+    [SerializeField] private RectTransform _slotsRoot;     // TeamsRoot с VerticalLayoutGroup
+    [SerializeField] private GameObject _plus;
     [SerializeField] private GameObject _minus;
 
-
-
-    public static int LastNameNumeration = 1;
-
-    private List<TeamInfoUI> _teamsList = new List<TeamInfoUI>();
-
-    private void Start()
-    {
-        _teamsList.Add(TeamInfoUI);
-    }
-
-    private void FixedUpdate()
-    {
-        if (_teamsList?.Count > 1) _minus.SetActive(true);
-        else _minus.SetActive(false);
-    }
-
-    // Сколько отступаем по оси Y
-    private const float SlotOffsetY = -114f;
-    private const float PlusMinusPanelOffsetY = -105f;
-
+    private void Start() { for (int i = 0; i < 2; i++) CreateNewTeamSlot(); }
 
     public void CreateNewTeamSlot()
     {
-        RectTransform newSlotPosition = (_teamsList.Count > 1) ?
-                                         _teamsList.LastOrDefault().GetComponent<RectTransform>() :
-                                         _teamsList.FirstOrDefault().GetComponent<RectTransform>();
-
-        RectTransform newPlusMinusPanelPosition = _plus_minus;
-              
-        newSlotPosition.position = new Vector3
-        (
-            newSlotPosition.position.x, 
-            newSlotPosition.position.y + SlotOffsetY, 
-            newSlotPosition.position.z
-        );
-
-        newPlusMinusPanelPosition.position = new Vector3
-        (
-            newPlusMinusPanelPosition.position.x,
-            newPlusMinusPanelPosition.position.y + PlusMinusPanelOffsetY,
-            newPlusMinusPanelPosition.position.z
-        );
-
-        // Создание объекта со смещением
-        Instantiate(TeamInfoUI, newSlotPosition.position, newSlotPosition.rotation, ThisRectTransform);
-
-        // Смещаем панель добавления/удаления новых команд
-        _plus_minus = newPlusMinusPanelPosition;
+        if (TeamInfoUI.Teams.Count >= MaxTeams) return;
+        Instantiate(_teamPrefab, _slotsRoot);   // Awake у команды добавит её в Teams и выберет цвет
+        RefreshButtons();
     }
 
     public void DeleteTeamSlot()
     {
-        int lastElIndex = _teamsList.IndexOf(_teamsList.Last());
-        Destroy(_teamsList[lastElIndex]);
+        if (TeamInfoUI.Teams.Count <= 1) return;
+        TeamInfoUI last = TeamInfoUI.Teams[^1];
+        TeamInfoUI.Teams.Remove(last); // сразу, Destroy сработает только в конце кадра
+        Destroy(last.gameObject);
+        RefreshButtons();
+    }
 
-        RectTransform newPlusMinusPanelPosition = _plus_minus;
-
-        newPlusMinusPanelPosition.position = new Vector3
-        (
-            newPlusMinusPanelPosition.position.x,
-            newPlusMinusPanelPosition.position.y - PlusMinusPanelOffsetY,
-            newPlusMinusPanelPosition.position.z
-        );
-
-        _plus_minus = newPlusMinusPanelPosition;
+    private void RefreshButtons()
+    {
+        _minus.SetActive(TeamInfoUI.Teams.Count > 2);
+        _plus.SetActive(TeamInfoUI.Teams.Count < MaxTeams);
     }
 }
-

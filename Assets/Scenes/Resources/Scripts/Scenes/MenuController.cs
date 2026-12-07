@@ -6,13 +6,17 @@ using Random = UnityEngine.Random;
 
 public class MenuController : MonoBehaviour
 {
-    public MenuSoundManager _soundManager;
+    public static MenuController Instance { get; private set; }
+    private void Awake() => Instance = this;
 
+
+    public MenuSoundManager _soundManager;
         
     public static event Action OnSettingsChanged;
 
     // Весит на кнопке выхода из главных настроек. Это для сохранения настроек в конфиг
     public static void InvokeSettingsChangeEvent() => OnSettingsChanged?.Invoke();
+
 
     private void Start()
     {
@@ -20,7 +24,7 @@ public class MenuController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        _soundManager.PlaySoundEffect(SoundLibrary.MenuMusic2);
+        _soundManager.PlayMusicLoop(SoundLibrary.MenuMusics);
 
         // Подписки (настройки игры)
         MenuSettings.MouseSensitivitySlider.onValueChanged.AddListener(OnMouseSensitivityChanged);
@@ -32,9 +36,10 @@ public class MenuController : MonoBehaviour
         MenuSettings.MusicVolumeSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
 
         // Подписки (настройка команды)
-        TeamInfoUI.WarriorsCountSlider.onValueChanged.AddListener(OnWarriorsCountChanged);
+        TeamInfoUI.WarriorsCountChanged += OnWarriorsCountChanged;
     }
-    
+
+    private void OnDestroy() => TeamInfoUI.WarriorsCountChanged -= OnWarriorsCountChanged;
 
     public void PlayGame()
     {
@@ -83,11 +88,8 @@ public class MenuController : MonoBehaviour
         MenuSettings.MusicVolumeUIValue = ((int)value).ToString();
     }
 
-    public void OnWarriorsCountChanged(float value)
-    {
-        if (IsVisualValueChanged(TeamInfoUI.WarriorsCountUIValue, ((int)value).ToString())) PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
-        TeamInfoUI.WarriorsCountUIValue = ((int)value).ToString();
-    }
+    public void OnWarriorsCountChanged(float value) => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+
 
     // Методы обработчики
 
@@ -104,20 +106,6 @@ public class MenuController : MonoBehaviour
 
         if (MenuSettings.ButtonSounds.isOn) _soundManager.PlaySoundEffect(audioClip);
     }
-
-
-    //private void ChangeSliderValue(string UIvalue, float newUIValue, string valueFormat = "")
-    //{
-    //    if (MenuSettings.ButtonSounds.isOn)
-    //    {
-    //        if (IsVisualValueChanged(UIvalue, newUIValue.ToString(valueFormat)))
-    //        {
-    //            PlaySoundSafely(SoundLibrary.SliderMoveSound);
-    //        }
-    //    }
-
-    //    UIvalue = newUIValue.ToString(valueFormat);
-    //}
 
     private bool IsVisualValueChanged(string pastValue, string newValue) => pastValue != newValue;
 }   

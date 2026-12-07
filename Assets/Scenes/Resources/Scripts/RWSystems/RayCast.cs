@@ -12,7 +12,7 @@ public class RayCast : MonoBehaviour
     public event Action<RaycastHit> OnRaycastHit;
 
     public float ViewAngle = 120f;
-    public float ViewDistance = 25f;
+    public float ViewDistance = 60f;
     public int RayCount = 9;
     public LayerMask ObtacleMask;
 

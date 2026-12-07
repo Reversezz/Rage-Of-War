@@ -39,6 +39,8 @@ public class SoundManager : MonoBehaviour
         AudioClip clip = SoundLibrary.GetRandom(SoundLibrary.Footsteps);
         if (clip == null) return;
 
+        // Звук прозвучал в мире
+        SoundLibrary.Emit(SoundLibrary.SoundType.Footstep, agent);
         AudioSource.PlayClipAtPoint(clip, agent.Position, Random.Range(0.3f, 0.5f));
     }
 
@@ -47,14 +49,16 @@ public class SoundManager : MonoBehaviour
         AudioClip clip = SoundLibrary.GetRandom(SoundLibrary.DeathScreams);
         if (clip == null) return;
 
+        SoundLibrary.Emit(SoundLibrary.SoundType.DeathScream, agent);
         AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.3f);
     }
 
     private void OnFallToGround()
     {
-        AudioClip clip = SoundLibrary.GetRandom(SoundLibrary.FallsToGround);
+        AudioClip clip = SoundLibrary.FallToGround;
         if (clip == null) return;
 
+        SoundLibrary.Emit(SoundLibrary.SoundType.FallToGround, agent);
         AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.76f);
     }
 }
