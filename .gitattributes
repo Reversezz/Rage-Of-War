@@ -2,6 +2,7 @@
 * text=auto
 
 # Не учитывать шейдеры в статистике языков
+Assets/TextMesh?Pro/** linguist-vendored
 *.shader linguist-vendored
 *.hlsl linguist-vendored
 *.cginc linguist-vendored
