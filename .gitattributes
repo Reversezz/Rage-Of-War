@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
+# Автоматическое обнаружение текстовых файлов и нормализация НЧ
 * text=auto
+
+# Не учитывать шейдеры в статистике языков
+*.shader linguist-vendored
+*.hlsl linguist-vendored
+*.cginc linguist-vendored
