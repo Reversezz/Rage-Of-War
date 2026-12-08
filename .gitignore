@@ -74,4 +74,8 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 Assets/Scenes/Resources/MapAssets/Sky/Skyboxes/UNS_HDRI.hdr
+<<<<<<< Updated upstream
 Assets/Scenes/Resources/MapAssets/Sky/Skyboxes/UNS_HDRI.hdr.meta
+=======
+Assets/Scenes/Resources/MapAssets/Sky/Skyboxes/UNS_HDRI.hdr.meta
+>>>>>>> Stashed changes
