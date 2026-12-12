@@ -4,26 +4,24 @@ using UnityEngine.SceneManagement;
 
 public class BattleSceneController : MonoBehaviour
 {
-    [SerializeField] private PlayerAgent _player;
+    private PlayerAgent _player;
+
     [SerializeField] private float _delayAfterDeath = 3f;
     [SerializeField] private float _delayAfterAnyTeamWon = 5f;
 
-    private void OnEnable() 
-    {
-        if (_player != null) 
-        { 
-            _player.Die += OnPlayerDied;
-            _player.MyTeamWon += OnPlayerWon;
-        }
-    }
+    private void OnEnable() => AgentSpawner.PlayerSpawned += OnPlayerSpawned;
 
     private void OnDisable()
     {
-        if (_player != null)
-        {
-            _player.Die -= OnPlayerDied;
-            _player.MyTeamWon -= OnPlayerWon;
-        }
+        AgentSpawner.PlayerSpawned -= OnPlayerSpawned;
+        if (_player != null) { _player.Die -= OnPlayerDied; _player.MyTeamWon -= OnPlayerWon; }
+    }
+
+    private void OnPlayerSpawned(PlayerAgent player)
+    {
+        _player = player;
+        _player.Die += OnPlayerDied;
+        _player.MyTeamWon += OnPlayerWon;
     }
 
     private void OnPlayerWon() => StartCoroutine(ReturnToMenu(_delayAfterAnyTeamWon));

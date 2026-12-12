@@ -42,6 +42,10 @@ public abstract class BaseWarriorAgent : BaseAgent
     private string[] ReadyTriggers = { "ReadyAttackUP", "ReadyAttackRIGHT", "ReadyAttackDOWN", "ReadyAttackLEFT" };
 
     public abstract Team Team { get; }
+
+    /// <summary> Назначает команду агенту (вызывается при спавне). </summary>
+    public abstract void SetTeam(Material teamMaterial);
+
     public abstract Equipment Equipment { get; }
 
 

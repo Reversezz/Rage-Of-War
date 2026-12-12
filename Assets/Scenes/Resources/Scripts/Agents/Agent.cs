@@ -56,6 +56,7 @@ public class Agent : BaseWarriorAgent
 
 
     public override Team Team => (Team)_team;
+    public override void SetTeam(Material teamMaterial) => _team = teamMaterial;
     public override Equipment Equipment => _equipment;
 
     private CognitiveAbilities _agentCognitiveAbilities;

@@ -7,6 +7,7 @@ public class BattleManager : MonoBehaviour
     public static BattleManager Instance;
     public BattleManager() => Instance = this;
 
+    
 
     public event Action<float> OnTick;
         

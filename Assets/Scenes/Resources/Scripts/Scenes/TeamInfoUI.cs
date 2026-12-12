@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Splines;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -40,7 +41,7 @@ public class TeamInfoUI : MonoBehaviour
     public Sprite CurrentSprite => _teamResultColor.overrideSprite;
 
     /// <summary> Команда для спавна (сравнение идёт по цвету материала). </summary>
-    public Team GetTeam() => new Team(GetColorFromTeamSprite(CurrentSprite));
+    public Team GetTeam() => new Team(GetTeamColor());
 
     private void Awake()
     {
@@ -87,11 +88,13 @@ public class TeamInfoUI : MonoBehaviour
         _teamResultColor.overrideSprite = free[Random.Range(0, free.Count)];
     }
 
-    private static Color GetColorFromTeamSprite(Sprite sprite)
+    /// <summary> Цвет команды по выбранному спрайту. </summary>
+    public Color GetTeamColor()
     {
-        if (sprite == null) return Color.black;
+        Sprite s = CurrentSprite;
+        if (s == null) return Color.black;
 
-        switch (sprite.name)
+        switch (s.name)
         {
             case "team_BLUE":   return RWTeam.Blue;
             case "team_GREEN":  return RWTeam.Green;
@@ -99,6 +102,23 @@ public class TeamInfoUI : MonoBehaviour
             case "team_RED":    return RWTeam.Red;
             case "team_YELLOW": return RWTeam.Yellow;
             default:            return Color.black;
+        }
+    }
+
+    /// <summary> Материал команды по выбранному спрайту. </summary>
+    public Material GetTeamMaterial()
+    {
+        Sprite s = CurrentSprite;
+        if (s == null) return null;
+
+        switch (s.name)
+        {
+            case "team_BLUE":   return RWTeam.BlueTeamMaterial;
+            case "team_GREEN":  return RWTeam.GreenTeamMaterial;
+            case "team_ORANGE": return RWTeam.OrangeTeamMaterial;
+            case "team_RED":    return RWTeam.RedTeamMaterial;
+            case "team_YELLOW": return RWTeam.YellowTeamMaterial;
+            default:            return null;
         }
     }
 }

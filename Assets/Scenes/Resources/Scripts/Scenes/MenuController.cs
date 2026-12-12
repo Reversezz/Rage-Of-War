@@ -43,6 +43,13 @@ public class MenuController : MonoBehaviour
 
     public void PlayGame()
     {
+        // Нужны минимум две команды, иначе победа засчитается сразу
+        if (TeamInfoUI.Teams.Count < 2) return;
+
+        MatchSettings.Teams.Clear();
+        foreach (TeamInfoUI team in TeamInfoUI.Teams)
+            MatchSettings.Teams.Add(new MatchSettings.TeamConfig(team.GetTeamMaterial(), team.WarriorsCount));
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SceneManager.LoadScene(RWScene.BattleMap1);

@@ -1,6 +1,4 @@
 ﻿using System;
-using Unity.VectorGraphics;
-using UnityEditor;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

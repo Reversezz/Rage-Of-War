@@ -52,6 +52,7 @@ public class PlayerAgent : BaseWarriorAgent
 
     public override Equipment Equipment => _equipment;
     public override Team Team => (Team)_team;
+    public override void SetTeam(Material teamMaterial) => _team = teamMaterial;
 
 
     protected override void Awake()
@@ -85,6 +86,13 @@ public class PlayerAgent : BaseWarriorAgent
     protected override void Start()
     {
         base.Start(); // Подписки на оружие из BaseWarriorAgent
+
+        if (_healthBar == null)
+        {
+            _healthBar = FindAnyObjectByType<UIPlayerHealthBar>(FindObjectsInactive.Include);
+            if (_healthBar != null) _healthBar.player = this;
+        }
+        
         _cinemachineTargetYaw = playerCameraTarget.eulerAngles.y;
 
         // сенса из настроек
