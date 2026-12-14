@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class AgentSpawner : MonoBehaviour
 {
     [Header("Префабы (из Project)")]
-    [SerializeField] private Agent _agentPrefab;
+    [SerializeField] private List<Agent> _agentPrefabList;
+    //[SerializeField] private List<PlayerAgent> _playerPrefabList;
     [SerializeField] private PlayerAgent _playerPrefab;
 
     [Header("Точки спавна команд (по одной на команду, до 5)")]
@@ -37,7 +40,7 @@ public class AgentSpawner : MonoBehaviour
 
                 BaseWarriorAgent agent = isPlayerSlot
                     ? Instantiate(_playerPrefab, position, point.rotation)
-                    : Instantiate(_agentPrefab, position, point.rotation);
+                    : Instantiate(_agentPrefabList[Random.Range(0, _agentPrefabList.Count)], position, point.rotation);
 
                 agent.SetTeam(config.Material);
 

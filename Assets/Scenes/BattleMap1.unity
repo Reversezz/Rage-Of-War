@@ -6587,7 +6587,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1a11539e8b88db4198b660e6e540837, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentSpawner
-  _agentPrefab: {fileID: 3183815011230867185, guid: 2c0819c12fb7a48469cc376b89431802, type: 3}
+  _agentPrefabList:
+  - {fileID: 3183815011230867185, guid: 2c0819c12fb7a48469cc376b89431802, type: 3}
+  - {fileID: 3183815011230867185, guid: 153531198a85ec84da4a7751a22f878f, type: 3}
+  - {fileID: 3183815011230867185, guid: 55c38b75477affb44bb6d4bca6858282, type: 3}
+  - {fileID: 3183815011230867185, guid: 13b6a809e3026394185cb85dd700e2a4, type: 3}
   _playerPrefab: {fileID: 1145581205901158126, guid: 2606e75828d52b24f992ee51dbb1bc7a, type: 3}
   _spawnPoints:
   - {fileID: 576523352}

@@ -45,7 +45,6 @@ public class Agent : BaseWarriorAgent
 
     [Header("Слух")]
     [Tooltip("В стычке реагируем на бой другого врага, только если он ближе этого расстояния")]
-    [SerializeField] private float _engagedReactDistance = 3.5f;
     [SerializeField] private float _investigateStopDistance = 2.5f;
     [SerializeField] private float _hearingTurnSpeed = 6f;
     private AgentHearing _hearing;

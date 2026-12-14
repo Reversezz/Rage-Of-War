@@ -100,13 +100,28 @@ public abstract class BaseAgent : MonoBehaviour
         {
             AgentState = AgentState.Killed;
             Animator.SetBool("IsDead", true);
+            StartDeathAnimation(UnityEngine.Random.value);
+
             Animator.SetLayerWeight(1, 0f);
 
             Die?.Invoke();
             return;
         }
+    }
 
-
+    /// <summary> Запускает рандомно одну из двух доступных анимаций смерти. </summary>
+    private void StartDeathAnimation(float value)
+    {
+        if (value < 0.5f)
+        {
+            Animator.SetBool("Death1", true);
+            if (Animator.GetBool("Death2") != false) Animator.SetBool("Death2", false);
+        }
+        else
+        {
+            Animator.SetBool("Death2", true);
+            if (Animator.GetBool("Death1") != false) Animator.SetBool("Death1", false);
+        }
     }
 
     /// <summary>
