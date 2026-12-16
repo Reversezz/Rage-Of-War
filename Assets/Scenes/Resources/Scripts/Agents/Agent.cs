@@ -22,6 +22,10 @@ public class Agent : BaseWarriorAgent
     private AgentLocomotion _locomotion;
     private AgentFootwork _footwork;
 
+    [Header("Волосы")]
+    public Transform Hair;
+    public Transform Beard;
+
     [Header("Настройки ИИ")]
     [Tooltip("Расстояние между агентами в стычке")]
     public float DistanceBetweenTheAgents = 1.66f;

@@ -15,6 +15,8 @@ public class AgentSpawner : MonoBehaviour
 
     [SerializeField] private float _spacing = 1.6f; // расстояние между бойцами в строю
 
+    public static event Action AIAgentSpawned;
+
     /// <summary> Игрок создан: подписчики (камера, UI, контроллер сцены) получают ссылку на него. </summary>
     public static event Action<PlayerAgent> PlayerSpawned;
 
@@ -44,6 +46,7 @@ public class AgentSpawner : MonoBehaviour
 
                 agent.SetTeam(config.Material);
 
+                AIAgentSpawned?.Invoke();
                 if (isPlayerSlot) PlayerSpawned?.Invoke((PlayerAgent)agent);
             }
         }
