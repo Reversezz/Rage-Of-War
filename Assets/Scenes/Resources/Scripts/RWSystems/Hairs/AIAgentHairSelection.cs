@@ -7,9 +7,9 @@ public class AIAgentHairSelection : MonoBehaviour
     [SerializeField] private List<Hair> _agentHairs;
     [SerializeField] private List<Hair> _agentBeards;
 
-
     private Transform agentHair;
     private Transform agentBeard;
+
 
     private void Awake()
     {
@@ -18,6 +18,7 @@ public class AIAgentHairSelection : MonoBehaviour
         agentBeard = agent.Beard;
     }
 
+
     private void Start()
     {
         if (_agentHairs == null || _agentBeards == null) return;
@@ -25,7 +26,7 @@ public class AIAgentHairSelection : MonoBehaviour
         Hair chosenHair = null;
         Hair chosenBeard = null;
 
-        // Выбираем волосы для ИИ агента и удаляем всё лишнее        
+        // Выбираем волосы для ИИ агента и удаляем всё лишнее
         if (_agentHairs.Count > 1)
         {
             chosenHair = _agentHairs[Random.Range(0, _agentHairs.Count)];
@@ -66,41 +67,39 @@ public class AIAgentHairSelection : MonoBehaviour
 
                 
         // Если прически были выбраны — назначаем им цвет
-        if (chosenHair  != null && chosenHair.MeshRenderer  != null
-        &&  chosenBeard != null && chosenBeard.MeshRenderer != null)
+        if (chosenHair != null && chosenBeard != null)
         {
-            // на косе викинга два материала: 1-ый для цвета волос (тот что меняем), 2-ой это цвет резинки что связывает её внизу (меш просто такой)
-            if (chosenHair.MeshRenderer.materials.Length > 1)
-            {
-                Material chosenHairColor = HairColorMaterials.AllHairColorMaterials[Random.Range(0, HairColorMaterials.AllHairColorMaterials.Length)];
+            // Рандомно выбираем цвет волос
+            Material chosenHairColor = HairColorMaterials.AllHairColorMaterials[Random.Range(0, HairColorMaterials.AllHairColorMaterials.Length)];
 
-                // Прическа
-                Material[] mats = chosenHair.MeshRenderer.materials;
-                mats[0] = chosenHairColor;
-                chosenHair.MeshRenderer.materials = mats;
-                // Борода
-                chosenBeard.MeshRenderer.material = chosenHairColor;         
-            }
+            // Подбор цвета только бороде
+            if (chosenHair.name.Contains("Empty")) SetHairColorMaterial(chosenBeard, chosenHairColor);            
+
+            // Подбор цвета только волосам
+            else if (chosenBeard.name.Contains("Empty")) SetHairColorMaterial(chosenHair, chosenHairColor);            
+
+            // Подбор цвета и волосам, и бороде
             else
             {
-                Material chosenHairColor = HairColorMaterials.AllHairColorMaterials[Random.Range(0, HairColorMaterials.AllHairColorMaterials.Length)];
-                
-                // Прическа
-                chosenHair.MeshRenderer.material = chosenHairColor;
+                // Волосы
+                SetHairColorMaterial(chosenHair, chosenHairColor);
                 // Борода
-                chosenBeard.MeshRenderer.material = chosenHairColor;
-            }
+                SetHairColorMaterial(chosenBeard, chosenHairColor);
+            }            
         }
-        else
+    }
+
+
+    private void SetHairColorMaterial(Hair hair, Material chosenHairColor)
+    {
+        if (hair.MeshRenderer.materials.Length > 1)
         {
-            if (chosenHair == null) Debug.Log("Не получил цвет, потому что нет волос.");
-            if (chosenBeard == null) Debug.Log("Не получил цвет, потому что нет бороды.");
-            if (chosenHair.MeshRenderer == null) Debug.Log("Не получил цвет, потому что МешРендер волос не найден.");
-            if (chosenBeard.MeshRenderer == null) Debug.Log("Не получил цвет, потому что МешРендер бороды не найден.");
-            else Debug.Log("[ХЗ]");
+            Material[] mats = hair.MeshRenderer.materials;
+            mats[0] = chosenHairColor;
+            hair.MeshRenderer.materials = mats;
         }
 
-
+        else hair.MeshRenderer.material = chosenHairColor;
     }
 
 }
