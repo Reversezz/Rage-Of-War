@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> English </Language>
+
+	<Texts>
+
+		<!-- Main menu -->
+		<Text id="play_button_text" text="Play"/>
+		<Text id="options_button_text" text="Settings"/>
+		<Text id="exit_button_text" text="Exit"/>
+
+		<!-- General settings -->
+		<Text id="settings_text" text="Settings"/>
+		<Text id="screen_size_text" text="Screen Resolution"/>
+		<Text id="language_text" text="Game Language"/>
+		<Text id="gameplay_settings_text" text="Game Settings"/>
+		<Text id="sound_settings_text" text="Sound Settings"/>
+		<Text id="author_text" text="By author: Reversezz"/>
+
+		<!-- Game Settings -->
+		<Text id="mouse_sensitivity_text" text="Mouse Sensitivity"/>
+		<Text id="fov_text" text="Third‑person Field of View"/>
+		<Text id="block_dir_control_text" text="Block direction control"/>
+		<Text id="friendly_damage_text" text="Friendly Damage"/>
+
+		<!-- Sound settings -->
+		<Text id="general_volume_text" text="General Volume"/>
+		<Text id="effects_volume_text" text="Sound Effects Volume"/>
+		<Text id="music_volume_text" text="Music Volume"/>
+		<Text id="button_sounds_text" text="Disable button sounds in the menu"/>
+
+		<!-- Command settings -->
+		<Text id="team_name_text" text="Team"/>
+		<Text id="team_settings_text" text="Team settings"/>
+		<Text id="warriors_count_text" text="Fighters Count"/>
+		<Text id="team_color_text" text="Team color:"/>
+		
+	</Texts>	
+</RWMenu>

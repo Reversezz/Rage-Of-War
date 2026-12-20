@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3979412501952671897}
   - component: {fileID: 985370860791079300}
   - component: {fileID: 4291563463878212139}
+  - component: {fileID: 8910309277782601509}
   m_Layer: 5
   m_Name: WarriorsCount (TEXT)
   m_TagString: Untagged
@@ -137,6 +138,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8910309277782601509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33645631498662950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ba5e3edb9006ef428d6998e4372b605, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _localizedText: {fileID: 0}
+  _id: warriors_count_text
 --- !u!1 &142011057532324894
 GameObject:
   m_ObjectHideFlags: 0
@@ -1254,6 +1269,7 @@ GameObject:
   - component: {fileID: 8127559847095542062}
   - component: {fileID: 5779772395237757114}
   - component: {fileID: 6019259535729868070}
+  - component: {fileID: 2091302214936542026}
   m_Layer: 5
   m_Name: Team (TEXT)
   m_TagString: Untagged
@@ -1277,8 +1293,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -363.35, y: 1.7689819}
-  m_SizeDelta: {x: -726.693, y: -32.121}
+  m_AnchoredPosition: {x: -351.33493, y: 1.7689819}
+  m_SizeDelta: {x: -702.6693, y: -32.121}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5779772395237757114
 CanvasRenderer:
@@ -1380,6 +1396,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2091302214936542026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5531140028623010456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ba5e3edb9006ef428d6998e4372b605, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _localizedText: {fileID: 0}
+  _id: team_name_text
 --- !u!1 &6013852105728785873
 GameObject:
   m_ObjectHideFlags: 0
@@ -1929,6 +1959,7 @@ GameObject:
   - component: {fileID: 1280878376812011915}
   - component: {fileID: 3426320931131314296}
   - component: {fileID: 7436030580645491902}
+  - component: {fileID: 6178335640145829822}
   m_Layer: 5
   m_Name: TeamColor (TEXT)
   m_TagString: Untagged
@@ -2055,6 +2086,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6178335640145829822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8739123654857413051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ba5e3edb9006ef428d6998e4372b605, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  _localizedText: {fileID: 0}
+  _id: team_color_text
 --- !u!1 &8910668653378430493
 GameObject:
   m_ObjectHideFlags: 0

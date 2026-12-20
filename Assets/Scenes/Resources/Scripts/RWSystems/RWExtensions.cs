@@ -105,10 +105,10 @@ public static class RWExtensions
         {
                 AttackDirection.Up => GuardDirection.Up,
                 AttackDirection.Down => GuardDirection.Down,
-                AttackDirection.Left => GuardDirection.Left,
-                AttackDirection.Right => GuardDirection.Right,
+                AttackDirection.Left => GuardDirection.Right, // атака слева на право, поэтому блок справа
+                AttackDirection.Right => GuardDirection.Left, // атака справа на лево, поэтому блок слева
 
-                _ => GuardDirection.None
+            _ => GuardDirection.None
         };
     }
 
@@ -143,11 +143,11 @@ public static class RWExtensions
 
     public static void PlaySound(this BaseWarriorAgent agent, AudioClip sound)
     {
-        AudioSource.PlayClipAtPoint(sound, agent.Position);
+        AudioSource.PlayClipAtPoint(sound, agent.Position, GameSettings.EffectsFactor);
     }
 
     public static void PlaySound(this BaseWarriorAgent agent, AudioClip sound, float volume)
     {
-        AudioSource.PlayClipAtPoint(sound, agent.Position, volume);
+        AudioSource.PlayClipAtPoint(sound, agent.Position, volume * GameSettings.EffectsFactor);
     }
 }

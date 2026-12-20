@@ -96,7 +96,7 @@ public class PlayerAgent : BaseWarriorAgent
         _cinemachineTargetYaw = playerCameraTarget.eulerAngles.y;
 
         // сенса из настроек
-        MouseSensitivity = MenuSettings.MouseSensitivityValue / 10; 
+        MouseSensitivity = GameSettings.Current.MouseSensitivity / 10f;
     }
 
     private AttackDirection _validAttackDirection = AttackDirection.None;
@@ -104,6 +104,8 @@ public class PlayerAgent : BaseWarriorAgent
     {
         if (this.IsDead) return;
         base.OnTick(dt);
+
+        Debug.Log($"Текущий способ блока: {GameSettings.Current.BlockControl}");
 
         AgentGravity.AgentGravityUpdate(dt);
 
@@ -146,7 +148,10 @@ public class PlayerAgent : BaseWarriorAgent
         {
             if (!this.InAttackAction() && !this.InReboundFromBlockAction())
             {
-                GuardDirection dir = GetBlockDirectionFromMouse(GetDirectionFromMouse());
+                GuardDirection dir = GameSettings.Current.BlockControl == BlockControlMethod.Automatic
+                    ? GetAutoBlockDirection()
+                    : GetBlockDirectionFromMouse(GetDirectionFromMouse());
+
                 HoldBlock(dir);
             }
         }
@@ -288,6 +293,27 @@ public class PlayerAgent : BaseWarriorAgent
         };
     }
 
+    /// <summary> Блок против ближайшего врага, который сейчас замахивается или бьёт. Никого нет — блок сверху. </summary>
+    private GuardDirection GetAutoBlockDirection()
+    {
+        if (this.InBlockAction()) return GuardDirection; // уже в блоке, искать незачем
+
+        GuardDirection result = GuardDirection.Up;
+        float best = 3f * 3f; // радиус 3 м
+
+        foreach (BaseWarriorAgent enemy in GetActiveAgents)
+        {
+            if (enemy.Team == Team || enemy.AttackDirection == AttackDirection.None) continue;
+
+            float distance = (enemy.Position - Position).sqrMagnitude;
+            if (distance >= best) continue;
+
+            best = distance;
+            result = enemy.AttackDirection.GetRelevantBlockDirectionFromAttackDirection();
+        }
+
+        return result;
+    }
 
     private void Jump()
     {

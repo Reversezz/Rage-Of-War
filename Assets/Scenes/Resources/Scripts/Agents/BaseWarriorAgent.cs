@@ -264,6 +264,9 @@ public abstract class BaseWarriorAgent : BaseAgent
         {
             var victim = attackCollisionData.Victim;
 
+            // Дружеский урон выключен: удар по своему не наносит урона
+            if (!GameSettings.Current.FriendlyDamage && victim.Team == Team) return;
+
             float damage = !IsNoValidBlockDamage ? attackCollisionData.DamageInfo.WeaponDamage 
                                                  : attackCollisionData.DamageInfo.WeaponDamage * 0.25f;
 

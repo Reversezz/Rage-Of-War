@@ -46,7 +46,7 @@ public class TeamInfoUI : MonoBehaviour
     private void Awake()
     {
         Teams.Add(this);
-        TeamName = "Команда " + Teams.Count;
+        TeamName = $"{Localization.Get(id: "team_name_text")} " + Teams.Count;
 
         _warriorsCountSlider.onValueChanged.AddListener(OnCountChanged);
         RefreshCountText();

@@ -41,7 +41,7 @@ public class SoundManager : MonoBehaviour
 
         // Звук прозвучал в мире
         SoundLibrary.Emit(SoundLibrary.SoundType.Footstep, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, Random.Range(0.3f, 0.5f));
+        AudioSource.PlayClipAtPoint(clip, agent.Position, Random.Range(0.3f, 0.5f) * GameSettings.EffectsFactor);
     }
 
     private void OnDeathScream()
@@ -50,7 +50,7 @@ public class SoundManager : MonoBehaviour
         if (clip == null) return;
 
         SoundLibrary.Emit(SoundLibrary.SoundType.DeathScream, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.3f);
+        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.4f * GameSettings.EffectsFactor);
     }
 
     private void OnFallToGround()
@@ -59,6 +59,6 @@ public class SoundManager : MonoBehaviour
         if (clip == null) return;
 
         SoundLibrary.Emit(SoundLibrary.SoundType.FallToGround, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.76f);
+        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.76f * GameSettings.EffectsFactor);
     }
 }

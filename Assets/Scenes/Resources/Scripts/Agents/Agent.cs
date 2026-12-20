@@ -35,8 +35,7 @@ public class Agent : BaseWarriorAgent
     public float MinAttackDistance = 1.58f;
 
     [Header("Реакция и защита")]
-    [Tooltip("Талант агента (0..60), немного улучшает реакцию")]
-    [SerializeField, Range(0, 60)] private int _talentBonus = 0;
+    
     [Tooltip("Сколько секунд угрозы нет, прежде чем опустить блок. Защита от «моргания» состояний аниматора")]
     [SerializeField] private float _blockReleaseDelay = 0.12f;
     [SerializeField] private bool _debugDefense;
@@ -58,12 +57,14 @@ public class Agent : BaseWarriorAgent
     private AgentSearch _search;
 
 
+    // Талант (улучшает реакцию)
+    private int _talentBonus = 0;
+
     public override Team Team => (Team)_team;
     public override void SetTeam(Material teamMaterial) => _team = teamMaterial;
     public override Equipment Equipment => _equipment;
 
     private CognitiveAbilities _agentCognitiveAbilities;
-
     private RayCast _rayCast;
 
 
@@ -80,6 +81,7 @@ public class Agent : BaseWarriorAgent
         _search = new AgentSearch(() => GetEnemyCount > 0);
 
         // Характеристики нужно создавать явно: до этого свойство было нулевой структурой
+        _talentBonus = Random.Range(0, 80);
         _agentCognitiveAbilities = new CognitiveAbilities(_talentBonus);
         _attackCooldown = RollAttackCooldown();
 

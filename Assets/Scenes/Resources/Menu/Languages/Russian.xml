@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> Русский </Language>
+
+	<Texts> 
+		
+		<!-- Главное меню -->
+		<Text id="play_button_text" text="Играть"/>
+		<Text id="options_button_text" text="Настройки"/>
+		<Text id="exit_button_text" text="Выйти"/>
+		
+		<!-- Общие настройки -->
+		<Text id="settings_text" text="Настройки"/>
+		<Text id="screen_size_text" text="Разрешение Экрана"/>
+		<Text id="language_text" text="Язык игры"/>
+		<Text id="gameplay_settings_text" text="Настройки игры"/>
+		<Text id="sound_settings_text" text="Настройки звука"/>
+		<Text id="author_text" text="От автора: Reversezz"/>
+
+		<!-- Настройки игры -->
+		<Text id="mouse_sensitivity_text" text="Чувствительность мыши"/>
+		<Text id="fov_text" text="Поле зрения от 3-его лица"/>
+		<Text id="block_dir_control_text" text="Управление направлением блока"/>
+		<Text id="friendly_damage_text" text="Дружественный урон"/>
+
+		<!-- Настройки звука -->
+		<Text id="general_volume_text" text="Общая громкость"/>
+		<Text id="effects_volume_text" text="Громкость звуковых эффектов"/>
+		<Text id="music_volume_text" text="Громкость музыки"/>
+		<Text id="button_sounds_text" text="Отключить звук кнопок в меню"/>
+
+		<!-- Настройки команд -->
+		<Text id="team_name_text" text="Команда"/>
+		<Text id="team_settings_text" text="Настройка команд"/>
+		<Text id="warriors_count_text" text="Количество бойцов"/>
+		<Text id="team_color_text" text="Цвет команды:"/>	
+
+	</Texts>	
+</RWMenu>

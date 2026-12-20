@@ -5,6 +5,11 @@ using UnityEngine.UI;
 
 public class MenuSettings : MonoBehaviour
 {
+    [Header("Общие настройки игры")]
+    [SerializeField] private TMP_Dropdown _screenDropdown;
+    [SerializeField] private TMP_Text _language;
+
+
     [Header("Настройки игры")]
     // Чувствительность мыши
     [SerializeField] private Slider _mouseSensitivitySlider;
@@ -12,6 +17,8 @@ public class MenuSettings : MonoBehaviour
     // FOV (поле зрения от 3-его лица)
     [SerializeField] private Slider _fovSlider;
     [SerializeField] private TMP_Text _fovUIValue;
+    // Управление блоком
+    [SerializeField] private TMP_Dropdown _blockControlDropdown;
     // Дружеский урон
     [SerializeField] private Toggle _friendlyDamage;
 
@@ -44,6 +51,12 @@ public class MenuSettings : MonoBehaviour
 
     public MenuTeamSettings TeamSettings => _teamSettings;
 
+    public static string LanguageUI
+    {
+        get => Instance._language.text;
+        set => Instance._language.text = value;
+    }
+
     // --- НАСТРОЙКИ ИГРЫ ---
 
     // Чувствительность мыши
@@ -75,11 +88,62 @@ public class MenuSettings : MonoBehaviour
     // Вкл/Откл звуков в меню (проверять bool значение ButtonSounds.isOn)
     public static Toggle ButtonSounds => Instance._buttonSounds;
 
-    
+
+
+
+    /// <summary> Настройки -> UI. Без событий, чтобы не играли звуки слайдеров. </summary>
+    public static void LoadFromConfig()
+    {
+        SettingsData d = GameSettings.Current;
+        MenuSettings m = Instance;
+
+        m._mouseSensitivitySlider.SetValueWithoutNotify(d.MouseSensitivity);
+        m._fovSlider.SetValueWithoutNotify(d.ThirdPersonView);
+        m._friendlyDamage.SetIsOnWithoutNotify(d.FriendlyDamage);
+        m._generalVolumeSlider.SetValueWithoutNotify(d.GeneralVolume);
+        m._effectsVolumeSlider.SetValueWithoutNotify(d.EffectsVolume);
+        m._musicVolumeSlider.SetValueWithoutNotify(d.MusicVolume);
+        m._buttonSounds.SetIsOnWithoutNotify(d.ButtonSounds);
+
+        m._mouseSensitivityUIValue.text = d.MouseSensitivity.ToString("F2");
+        m._fovUIValue.text = d.ThirdPersonView.ToString();
+        m._generalVolumeUIValue.text = d.GeneralVolume.ToString();
+        m._effectsVolumeUIValue.text = d.EffectsVolume.ToString();
+        m._musicVolumeUIValue.text = d.MusicVolume.ToString();
+
+        if (m._screenDropdown != null)
+        {
+            int index = m._screenDropdown.options.FindIndex(o => o.text == d.Screen);
+            if (index >= 0) m._screenDropdown.SetValueWithoutNotify(index);
+        }
+
+        if (m._blockControlDropdown != null) m._blockControlDropdown.SetValueWithoutNotify((int)d.BlockControl);
+    }
+
+
+    /// <summary> UI -> настройки (в файл не пишет). </summary>
+    public static void ReadFromUI()
+    {
+        SettingsData d = GameSettings.Current;
+        MenuSettings m = Instance;
+
+        d.MouseSensitivity = m._mouseSensitivitySlider.value;
+        d.ThirdPersonView = (int)m._fovSlider.value;
+        d.FriendlyDamage = m._friendlyDamage.isOn;
+        d.GeneralVolume = (int)m._generalVolumeSlider.value;
+        d.EffectsVolume = (int)m._effectsVolumeSlider.value;
+        d.MusicVolume = (int)m._musicVolumeSlider.value;
+        d.ButtonSounds = m._buttonSounds.isOn;
+
+        if (m._screenDropdown != null) d.Screen = m._screenDropdown.options[m._screenDropdown.value].text;
+        if (m._blockControlDropdown != null) d.BlockControl = (BlockControlMethod)m._blockControlDropdown.value;
+    }
+
+
 
 
     // - - -  UI  - - -
-    
+
 
     // --- НАСТРОЙКИ ИГРЫ ---
 

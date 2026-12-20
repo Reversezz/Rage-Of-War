@@ -19,5 +19,6 @@ public class Player3rdPersonCamera : MonoBehaviour
         }
 
         _cinemachineCamera.Target.TrackingTarget = cameraRoot.transform;
+        _cinemachineCamera.Lens.FieldOfView = GameSettings.Current.ThirdPersonView;
     }
 }

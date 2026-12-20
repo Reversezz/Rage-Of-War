@@ -24,6 +24,10 @@ public class MenuController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
+        MenuSettings.LoadFromConfig(); // до подписок
+        OnSettingsChanged += SaveSettings;
+        _soundManager.ApplyVolume();
+
         _soundManager.PlayMusicLoop(SoundLibrary.MenuMusics);
 
         // Подписки (настройки игры)
@@ -35,11 +39,45 @@ public class MenuController : MonoBehaviour
         MenuSettings.EffectsVolumeSlider.onValueChanged.AddListener(OnEffectsVolumeChanged);
         MenuSettings.MusicVolumeSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
 
+        // Громкость слышно сразу, пока тянешь слайдер
+        MenuSettings.GeneralVolumeSlider.onValueChanged.AddListener(PreviewVolume);
+        MenuSettings.EffectsVolumeSlider.onValueChanged.AddListener(PreviewVolume);
+        MenuSettings.MusicVolumeSlider.onValueChanged.AddListener(PreviewVolume);
+
         // Подписки (настройка команды)
         TeamInfoUI.WarriorsCountChanged += OnWarriorsCountChanged;
     }
 
-    private void OnDestroy() => TeamInfoUI.WarriorsCountChanged -= OnWarriorsCountChanged;
+    private void OnDestroy()
+    {
+        TeamInfoUI.WarriorsCountChanged -= OnWarriorsCountChanged;
+        OnSettingsChanged -= SaveSettings; // событие статическое, без отписки переживёт сцену
+    }
+
+    private void SaveSettings()
+    {
+        string oldScreen = GameSettings.Current.Screen;
+
+        MenuSettings.ReadFromUI();
+        GameSettings.Save();
+        GameSettings.ApplyAudio();
+        if (oldScreen != GameSettings.Current.Screen) GameSettings.ApplyScreen();
+    }
+
+    private void PreviewVolume(float _)
+    {
+        MenuSettings.ReadFromUI();
+        GameSettings.ApplyAudio();
+        _soundManager.ApplyVolume();
+    }
+
+    public void OnLanguageSelected(string language)
+    {        
+        Localization.SetLanguage(language);
+        GameSettings.Current.Language = Localization.Language;
+        MenuSettings.LanguageUI = Localization.LanguageDisplayName;
+    }
+
 
     public void PlayGame()
     {

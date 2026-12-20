@@ -5,6 +5,18 @@ public class MenuSoundManager : MonoBehaviour
 {
     [SerializeField] private AudioSource _source;
 
+    private AudioSource _musicSource; // отдельный, чтобы громкость музыки не трогала клики
+    private float _musicBaseVolume;
+
+    private void Awake()
+    {
+        _musicSource = gameObject.AddComponent<AudioSource>();
+        _musicSource.outputAudioMixerGroup = _source.outputAudioMixerGroup;
+        _musicBaseVolume = _source.volume;
+    }
+
+    public void ApplyVolume() => _musicSource.volume = _musicBaseVolume * GameSettings.MusicFactor;
+
     private AudioClip _lastMusic;
     private Coroutine _musicRoutine;
 
@@ -35,11 +47,11 @@ public class MenuSoundManager : MonoBehaviour
             AudioClip next = PickNext(clips);
             _lastMusic = next;
 
-            _source.clip = next;
-            _source.Play();
+            _musicSource.clip = next;
+            _musicSource.Play();
 
             yield return null; // isPlaying становится true только после этого кадра
-            yield return new WaitWhile(() => _source.isPlaying);
+            yield return new WaitWhile(() => _musicSource.isPlaying);
         }
     }
 
