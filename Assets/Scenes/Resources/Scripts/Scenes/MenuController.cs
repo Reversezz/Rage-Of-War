@@ -25,6 +25,7 @@ public class MenuController : MonoBehaviour
         Cursor.visible = true;
 
         MenuSettings.LoadFromConfig(); // до подписок
+        RefreshLanguageButton();
         OnSettingsChanged += SaveSettings;
         _soundManager.ApplyVolume();
 
@@ -71,12 +72,16 @@ public class MenuController : MonoBehaviour
         _soundManager.ApplyVolume();
     }
 
+    private void OnEnable() => Localization.LanguageChanged += RefreshLanguageButton;
+    private void OnDisable() => Localization.LanguageChanged -= RefreshLanguageButton;
+
+    private void RefreshLanguageButton() => MenuSettings.LanguageUI = Localization.LanguageDisplayName;
+
     public void OnLanguageSelected(string language)
     {        
         Localization.SetLanguage(language);
         GameSettings.Current.Language = Localization.Language;
-        MenuSettings.LanguageUI = Localization.LanguageDisplayName;
-    }
+    }   
 
 
     public void PlayGame()

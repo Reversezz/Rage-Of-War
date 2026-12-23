@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> Türkçe </Language>
+
+	<Texts>
+
+		<!-- Ana menü -->
+		<Text id="play_button_text" text="Oyna"/>
+		<Text id="options_button_text" text="Ayarlar"/>
+		<Text id="exit_button_text" text="Çıkış"/>
+
+		<!-- Genel ayarlar -->
+		<Text id="settings_text" text="Ayarlar"/>
+		<Text id="screen_size_text" text="Ekran Çözünürlüğü"/>
+		<Text id="language_text" text="Oyun Dili"/>
+		<Text id="gameplay_settings_text" text="Oyun Ayarları"/>
+		<Text id="sound_settings_text" text="Ses Ayarları"/>
+		<Text id="author_text" text="Yazardan: Reversezz"/>
+
+		<!-- Oyun ayarları -->
+		<Text id="mouse_sensitivity_text" text="Fare Hassasiyeti"/>
+		<Text id="fov_text" text="3. Şahıs Görüş Alanı"/>
+		<Text id="block_dir_control_text" text="Blok yönü kontrolü"/>
+		<Text id="friendly_damage_text" text="Dost Hasarı"/>
+
+		<!-- Ses ayarları -->
+		<Text id="general_volume_text" text="Genel Ses"/>
+		<Text id="effects_volume_text" text="Ses Efektleri Sesi"/>
+		<Text id="music_volume_text" text="Müzik Sesi"/>
+		<Text id="button_sounds_text" text="Menüdeki düğme seslerini kapat"/>
+
+		<!-- Takım ayarları -->
+		<Text id="team_name_text" text="Takım {COUNT}"/>
+		<Text id="team_settings_text" text="Takım ayarları"/>
+		<Text id="warriors_count_text" text="Savaşçı Sayısı"/>
+		<Text id="team_color_text" text="Takım rengi:"/>
+
+	</Texts>	
+</RWMenu>

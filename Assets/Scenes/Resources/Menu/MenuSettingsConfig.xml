@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RWMenu>
   <GeneralSettings>
-    <Screen>1920 x 1080</Screen>
-    <Language strValue="English" />
+    <Screen>2560 x 1440</Screen>
+    <Language strValue="Russian" />
   </GeneralSettings>
   <GameSettings>
-    <MouseSensitivity floatValue="0.554251134" />
+    <MouseSensitivity floatValue="0.5989281" />
     <ThirdPersonView intValue="82" />
     <BlockControlMethod strValue="Automatic" />
     <FriendlyDamage boolValue="false" />

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> Беларуская </Language>
+
+	<Texts>
+
+		<!-- Галоўнае меню -->
+		<Text id="play_button_text" text="Гуляць"/>
+		<Text id="options_button_text" text="Налады"/>
+		<Text id="exit_button_text" text="Выйсці"/>
+
+		<!-- Агульныя налады -->
+		<Text id="settings_text" text="Налады"/>
+		<Text id="screen_size_text" text="Разрозненне Экрана"/>
+		<Text id="language_text" text="Мова гульні"/>
+		<Text id="gameplay_settings_text" text="Налады гульні"/>
+		<Text id="sound_settings_text" text="Налады гуку"/>
+		<Text id="author_text" text="Ад аўтара: Reversezz"/>
+
+		<!-- Налады гульні -->
+		<Text id="mouse_sensitivity_text" text="Адчувальнасць мышы"/>
+		<Text id="fov_text" text="Поле гледжання ад 3-й асобы"/>
+		<Text id="block_dir_control_text" text="Кіраванне напрамкам блока"/>
+		<Text id="friendly_damage_text" text="Сяброўская шкода"/>
+
+		<!-- Налады гуку -->
+		<Text id="general_volume_text" text="Агульная гучнасць"/>
+		<Text id="effects_volume_text" text="Гучнасць гукавых эфектаў"/>
+		<Text id="music_volume_text" text="Гучнасць музыкі"/>
+		<Text id="button_sounds_text" text="Адключыць гук кнопак у меню"/>
+
+		<!-- Налады каманд -->
+		<Text id="team_name_text" text="Каманда {COUNT}"/>
+		<Text id="team_settings_text" text="Налады каманд"/>
+		<Text id="warriors_count_text" text="Колькасць байцоў"/>
+		<Text id="team_color_text" text="Колер каманды:"/>
+
+	</Texts>	
+</RWMenu>

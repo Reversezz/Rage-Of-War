@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Xml.Linq;
 using UnityEngine;
@@ -48,7 +49,18 @@ public static class Localization
         if (_fallback != null && _fallback.TryGetValue(id, out value)) return value;
         return $"[{id}]"; // сразу видно на экране, что строки нет
     }
-   
+
+    /// <summary> Строка с подстановкой: Get( [id строки: "это {TAG}"], ("TAG", 5) ) -> заменит {TAG} на 5. </summary>
+    public static string Get(string id, IReadOnlyDictionary<string, object> variables)
+    {
+        string text = Get(id);
+        if (variables == null) return text;
+
+        foreach (var pair in variables)
+            text = text.Replace("{" + pair.Key + "}", string.Format(CultureInfo.InvariantCulture, "{0}", pair.Value));
+        return text;
+    }
+
     private static Dictionary<string, string> Read(string language, out string displayName)
     {
         displayName = language;
@@ -64,7 +76,7 @@ public static class Localization
         try
         {
             XElement root = XDocument.Parse(asset.text.TrimStart('\uFEFF')).Root;
-            displayName = root.Element("Language").Value ?? language;
+            displayName = root.Element("Language")?.Value.Trim() ?? language;
 
             // Все строки локализации в xml
             XElement[] texts = root.Element("Texts").Elements("Text").ToArray();

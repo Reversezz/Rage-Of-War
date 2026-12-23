@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class AIAgentHairSelection : MonoBehaviour
+public class AgentHairSelection : MonoBehaviour
 {
     [SerializeField] private List<Hair> _agentHairs;
     [SerializeField] private List<Hair> _agentBeards;

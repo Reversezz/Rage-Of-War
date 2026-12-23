@@ -15,7 +15,7 @@ public class TeamInfoUI : MonoBehaviour
     /// <summary> Любой слайдер количества бойцов сменил целое значение (для звука). </summary>
     public static event Action<float> WarriorsCountChanged;
 
-    [SerializeField] private TMP_Text _teamName;
+    [SerializeField] private LocalizedText _teamNameLabel;
     [SerializeField] private Image _teamResultColor;
     [SerializeField] private List<Sprite> _teamColors;
     [SerializeField] private Slider _warriorsCountSlider;
@@ -29,12 +29,6 @@ public class TeamInfoUI : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() { Teams.Clear(); WarriorsCountChanged = null; }
 
-    public string TeamName
-    {
-        get => _teamName.text;
-        set => _teamName.text = value;
-    }
-
     public int WarriorsCount => (int)_warriorsCountSlider.value;
 
     /// <summary> Текущий спрайт цвета. overrideSprite возвращает активный (override, а если его нет — обычный). </summary>
@@ -43,20 +37,21 @@ public class TeamInfoUI : MonoBehaviour
     /// <summary> Команда для спавна (сравнение идёт по цвету материала). </summary>
     public Team GetTeam() => new Team(GetTeamColor());
 
+
     private void Awake()
     {
         Teams.Add(this);
-        TeamName = $"{Localization.Get(id: "team_name_text")} " + Teams.Count;
+        _teamNameLabel.SetVariable("COUNT", Teams.Count); // номер этой команды
 
         _warriorsCountSlider.onValueChanged.AddListener(OnCountChanged);
         RefreshCountText();
 
-
-        // Первая команда остаётся с цветом из префаба, остальные берут свободный
         if (Teams.Count > 1) PickFreeColor();
     }
 
-    private void OnDestroy() => Teams.Remove(this);
+
+    private void OnDestroy() => Teams.Remove(this); 
+
 
     private void OnCountChanged(float _)
     {

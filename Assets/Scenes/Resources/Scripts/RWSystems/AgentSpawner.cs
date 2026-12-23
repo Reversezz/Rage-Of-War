@@ -7,8 +7,8 @@ public class AgentSpawner : MonoBehaviour
 {
     [Header("Префабы (из Project)")]
     [SerializeField] private List<Agent> _agentPrefabList;
-    //[SerializeField] private List<PlayerAgent> _playerPrefabList;
-    [SerializeField] private PlayerAgent _playerPrefab;
+    [SerializeField] private List<PlayerAgent> _playerPrefabList;
+    //[SerializeField] private PlayerAgent _playerPrefab;
 
     [Header("Точки спавна команд (по одной на команду, до 5)")]
     [SerializeField] private Transform[] _spawnPoints;
@@ -38,10 +38,10 @@ public class AgentSpawner : MonoBehaviour
                 Vector3 position = GetSlotPosition(point, i, config.WarriorsCount);
 
                 // Игрок — первый боец первой команды (стоит в первом ряду)
-                bool isPlayerSlot = t == 0 && i == 0 && _playerPrefab != null;
+                bool isPlayerSlot = t == 0 && i == 0 && _playerPrefabList != null;
 
                 BaseWarriorAgent agent = isPlayerSlot
-                    ? Instantiate(_playerPrefab, position, point.rotation)
+                    ? Instantiate(_playerPrefabList[Random.Range(0, _playerPrefabList.Count)], position, point.rotation)
                     : Instantiate(_agentPrefabList[Random.Range(0, _agentPrefabList.Count)], position, point.rotation);
 
                 agent.SetTeam(config.Material);

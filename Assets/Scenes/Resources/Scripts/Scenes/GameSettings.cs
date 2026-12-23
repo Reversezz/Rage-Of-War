@@ -58,8 +58,6 @@ public static class GameSettings
             data.Screen = general?.Element("Screen")?.Value.Trim() ?? data.Screen;
             data.Language = Read(general, "Language", "strValue") ?? data.Language;
 
-            MenuSettings.LanguageUI = Localization.LanguageDisplayName;
-
             if (float.TryParse(Read(game, "MouseSensitivity", "floatValue"), NumberStyles.Float, inv, out float f)) data.MouseSensitivity = f;
             if (int.TryParse(Read(game, "ThirdPersonView", "intValue"), out int i)) data.ThirdPersonView = i;
             if (Enum.TryParse(Read(game, "BlockControlMethod", "strValue"), out BlockControlMethod m)) data.BlockControl = m;

@@ -5,7 +5,7 @@ public enum BlockControlMethod { Invalid = -1, ViewDirection, Automatic } // п�
 /// <summary> Только данные настроек и значения по умолчанию. </summary>
 public class SettingsData
 {
-    public string Screen = "1920x1080";
+    public string Screen = "1920 x 1080";
     public string Language = "Russian";
 
     public float MouseSensitivity = 0.5f;

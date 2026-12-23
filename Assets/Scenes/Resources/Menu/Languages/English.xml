@@ -31,7 +31,7 @@
 		<Text id="button_sounds_text" text="Disable button sounds in the menu"/>
 
 		<!-- Command settings -->
-		<Text id="team_name_text" text="Team"/>
+		<Text id="team_name_text" text="Team {COUNT}"/>
 		<Text id="team_settings_text" text="Team settings"/>
 		<Text id="warriors_count_text" text="Fighters Count"/>
 		<Text id="team_color_text" text="Team color:"/>

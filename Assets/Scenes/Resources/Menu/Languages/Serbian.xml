@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> Српски </Language>
+
+	<Texts>
+
+		<!-- Главни мени -->
+		<Text id="play_button_text" text="Играј"/>
+		<Text id="options_button_text" text="Подешавања"/>
+		<Text id="exit_button_text" text="Изађи"/>
+
+		<!-- Општа подешавања -->
+		<Text id="settings_text" text="Подешавања"/>
+		<Text id="screen_size_text" text="Резолуција екрана"/>
+		<Text id="language_text" text="Језик игре"/>
+		<Text id="gameplay_settings_text" text="Подешавања игре"/>
+		<Text id="sound_settings_text" text="Подешавања звука"/>
+		<Text id="author_text" text="Од аутора: Reversezz"/>
+
+		<!-- Подешавања игре -->
+		<Text id="mouse_sensitivity_text" text="Осетљивост миша"/>
+		<Text id="fov_text" text="Видно поље из 3. лица"/>
+		<Text id="block_dir_control_text" text="Контрола смера блока"/>
+		<Text id="friendly_damage_text" text="Штета савезницима"/>
+
+		<!-- Подешавања звука -->
+		<Text id="general_volume_text" text="Укупна јачина звука"/>
+		<Text id="effects_volume_text" text="Јачина звучних ефеката"/>
+		<Text id="music_volume_text" text="Јачина музике"/>
+		<Text id="button_sounds_text" text="Искључи звук дугмади у менију"/>
+
+		<!-- Подешавања тимова -->
+		<Text id="team_name_text" text="Тим {COUNT}"/>
+		<Text id="team_settings_text" text="Подешавања тимова"/>
+		<Text id="warriors_count_text" text="Број бораца"/>
+		<Text id="team_color_text" text="Боја тима:"/>
+
+	</Texts>	
+</RWMenu>

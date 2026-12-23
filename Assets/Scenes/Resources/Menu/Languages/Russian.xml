@@ -31,7 +31,7 @@
 		<Text id="button_sounds_text" text="Отключить звук кнопок в меню"/>
 
 		<!-- Настройки команд -->
-		<Text id="team_name_text" text="Команда"/>
+		<Text id="team_name_text" text="Команда {COUNT}"/>
 		<Text id="team_settings_text" text="Настройка команд"/>
 		<Text id="warriors_count_text" text="Количество бойцов"/>
 		<Text id="team_color_text" text="Цвет команды:"/>	

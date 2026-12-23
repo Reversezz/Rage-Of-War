@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RWMenu>
+	
+	<Language> Español </Language>
+
+	<Texts>
+
+		<!-- Menú principal -->
+		<Text id="play_button_text" text="Jugar"/>
+		<Text id="options_button_text" text="Ajustes"/>
+		<Text id="exit_button_text" text="Salir"/>
+
+		<!-- Ajustes generales -->
+		<Text id="settings_text" text="Ajustes"/>
+		<Text id="screen_size_text" text="Resolución de pantalla"/>
+		<Text id="language_text" text="Idioma del juego"/>
+		<Text id="gameplay_settings_text" text="Ajustes del juego"/>
+		<Text id="sound_settings_text" text="Ajustes de sonido"/>
+		<Text id="author_text" text="Del autor: Reversezz"/>
+
+		<!-- Ajustes del juego -->
+		<Text id="mouse_sensitivity_text" text="Sensibilidad del ratón"/>
+		<Text id="fov_text" text="Campo de visión en 3.ª persona"/>
+		<Text id="block_dir_control_text" text="Control de dirección del bloque"/>
+		<Text id="friendly_damage_text" text="Daño aliado"/>
+
+		<!-- Ajustes de sonido -->
+		<Text id="general_volume_text" text="Volumen general"/>
+		<Text id="effects_volume_text" text="Volumen de efectos de sonido"/>
+		<Text id="music_volume_text" text="Volumen de la música"/>
+		<Text id="button_sounds_text" text="Desactivar sonidos de botones en el menú"/>
+
+		<!-- Ajustes de equipo -->
+		<Text id="team_name_text" text="Equipo {COUNT}"/>
+		<Text id="team_settings_text" text="Ajustes de equipos"/>
+		<Text id="warriors_count_text" text="Número de combatientes"/>
+		<Text id="team_color_text" text="Color del equipo:"/>
+
+	</Texts>	
+</RWMenu>

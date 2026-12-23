@@ -6592,13 +6592,17 @@ MonoBehaviour:
   - {fileID: 3183815011230867185, guid: 153531198a85ec84da4a7751a22f878f, type: 3}
   - {fileID: 3183815011230867185, guid: 55c38b75477affb44bb6d4bca6858282, type: 3}
   - {fileID: 3183815011230867185, guid: 13b6a809e3026394185cb85dd700e2a4, type: 3}
-  _playerPrefab: {fileID: 1145581205901158126, guid: 2606e75828d52b24f992ee51dbb1bc7a, type: 3}
+  _playerPrefabList:
+  - {fileID: 1145581205901158126, guid: 2606e75828d52b24f992ee51dbb1bc7a, type: 3}
+  - {fileID: 1145581205901158126, guid: f720f7f60b7ede648bff9f5830a70cf3, type: 3}
+  - {fileID: 1145581205901158126, guid: 9ffa9d32d6e6e28479fd1147e890edf5, type: 3}
+  - {fileID: 1145581205901158126, guid: 35517933aa4a4ea4fa80cfdb3b56074c, type: 3}
   _spawnPoints:
   - {fileID: 576523352}
-  - {fileID: 1432250150}
   - {fileID: 574422144}
   - {fileID: 916553989}
   - {fileID: 1141632952}
+  - {fileID: 1432250150}
   _spacing: 1.6
 --- !u!4 &610796144 stripped
 Transform:
