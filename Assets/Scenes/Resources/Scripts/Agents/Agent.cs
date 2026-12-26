@@ -56,6 +56,11 @@ public class Agent : BaseWarriorAgent
     [Tooltip("Доля от MoveSpeed, с которой агент бродит, пока у него нет цели")]
     private AgentSearch _search;
 
+    private float _targetLockedUntil;
+    private const float TargetLockTime = 1.5f;
+
+    private float _turnSpeed = 360f;       // град/с
+    private float _attackTurnSpeed = 90f;  // во время удара
 
     // Талант (улучшает реакцию)
     private int _talentBonus = 0;
@@ -120,6 +125,7 @@ public class Agent : BaseWarriorAgent
     {
         if (!obj.transform.root.TryGetComponent(out BaseWarriorAgent agent)) return;
         if (agent == this || agent.IsDead || this.Team == agent.Team) return;
+        if (this.InAttackAction()) return;
 
         if (TargetAgent == null)
         {
@@ -131,7 +137,14 @@ public class Agent : BaseWarriorAgent
         float current = (TargetAgent.Position - Position).sqrMagnitude;
         float other = (agent.Position - Position).sqrMagnitude;
 
-        if (other < current) TargetAgent = agent;
+        if (Time.time < _targetLockedUntil) return;
+
+        // переключаемся, только если новый враг заметно ближе
+        if (other < current * 0.7f)
+        {
+            TargetAgent = agent;
+            _targetLockedUntil = Time.time + TargetLockTime;
+        }
     }
 
     private static readonly AttackDirection[] AttackDirections = { AttackDirection.Up, AttackDirection.Right, AttackDirection.Down, AttackDirection.Left };
@@ -167,7 +180,7 @@ public class Agent : BaseWarriorAgent
         TargetAgent = null;
         EndDefense();                           // опустить блок, сбросить решения защиты
         StartAttackCooldown();
-        if (IsReadyTriggered) ReleaseAttack();  // не стоять вечно в замахе (или добавить в аниматор триггер отмены замаха)
+        if (IsReadyTriggered) CancelAny();  // не стоять вечно в замахе (или добавить в аниматор триггер отмены замаха)
         MovementControlFlags = MovementControlFlags.Idle;
         _footwork?.Reset();
     }
@@ -179,6 +192,7 @@ public class Agent : BaseWarriorAgent
     // ==========
     //  ДВИЖЕНИЕ
     // ==========
+    private MovementControlFlags _distanceMove = MovementControlFlags.Idle;
 
     private void UpdateMovementFlags(float dt, float distance)
     {
@@ -189,9 +203,14 @@ public class Agent : BaseWarriorAgent
         // Боковой шаг + подход/отход по дистанции = диагональ. Флаги пересобираются каждый тик
         MovementControlFlags flags = _footwork.Strafe;
 
+        if (distance > DistanceBetweenTheAgents) _distanceMove = MovementControlFlags.MoveForward;
+        else if (distance < MinAttackDistance) _distanceMove = MovementControlFlags.MoveBackward;
+        else if (_distanceMove == MovementControlFlags.MoveForward && distance <= DistanceBetweenTheAgents
+              || _distanceMove == MovementControlFlags.MoveBackward && distance >= MinAttackDistance)
+            _distanceMove = MovementControlFlags.Idle;
+
         if (distance >= 7f) flags = MovementControlFlags.RunForward;
-        else if (distance > DistanceBetweenTheAgents) flags |= MovementControlFlags.MoveForward;
-        else if (distance < MinAttackDistance) flags |= MovementControlFlags.MoveBackward;
+        else flags |= _distanceMove;
 
         MovementControlFlags = flags;
     }
@@ -224,7 +243,10 @@ public class Agent : BaseWarriorAgent
         if (toTarget.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(toTarget);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, dt * 16f);
+            //transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, dt * 16f);
+
+            float turnSpeed = this.InAttackAction() ? _attackTurnSpeed : _turnSpeed;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * dt);
         }
 
         _locomotion.Tick(dt, MovementControlFlags, direction, gravityY);
@@ -274,7 +296,8 @@ public class Agent : BaseWarriorAgent
         TargetAgent = newTarget;
         EndDefense();                          // старые решения защиты относились к прошлому врагу
         StartAttackCooldown(0.3f);
-        if (IsReadyTriggered) ReleaseAttack(); // как в LoseTarget: не зависаем в замахе
+        if (IsReadyTriggered) CancelAny(); // как в LoseTarget: не зависаем в замахе
+        _targetLockedUntil = Time.time + TargetLockTime;
     }
 
     /// <summary> Нет цели. Приоритет: звук → осмотр местности → стоим (врагов не осталось). </summary>
@@ -516,11 +539,12 @@ public class Agent : BaseWarriorAgent
     {
         if (IsDead || attacker == null || attacker.IsDead || attacker.Team == Team) return;
         if (attacker == TargetAgent) return;
+        if (this.InAttackAction()) return;
 
         if (TargetAgent == null) { TargetAgent = attacker; _hearing.Cancel(); return; }
 
         Log($"меня бьёт {attacker.name}");
-        if (Random.value > 0.5f) SwitchTarget(attacker);
+        if (Time.time > _targetLockedUntil && Random.value > 0.5f) SwitchTarget(attacker);
     }
 
 

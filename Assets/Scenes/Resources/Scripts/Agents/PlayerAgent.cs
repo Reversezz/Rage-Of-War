@@ -143,8 +143,8 @@ public class PlayerAgent : BaseWarriorAgent
             ReleaseAttack();
         }
 
-        // ЛОГИКА БЛОКА
-        if (_blockAction.IsPressed() && !_attackAction.IsPressed())
+        // ЛОГИКА БЛОКА (высший приоритет, чтоб можно было сделать перевод удара, сбросив замах блоком)
+        if (_blockAction.IsPressed() && CanStartBlock)
         {
             if (!this.InAttackAction() && !this.InReboundFromBlockAction())
             {
@@ -296,7 +296,7 @@ public class PlayerAgent : BaseWarriorAgent
     /// <summary> Блок против ближайшего врага, который сейчас замахивается или бьёт. Никого нет — блок сверху. </summary>
     private GuardDirection GetAutoBlockDirection()
     {
-        if (this.InBlockAction()) return GuardDirection; // уже в блоке, искать незачем
+        if (IsBlocking) return GuardDirection; // уже в блоке, искать незачем
 
         GuardDirection result = GuardDirection.Up;
         float best = 3f * 3f; // радиус 3 м

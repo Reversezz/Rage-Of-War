@@ -126,7 +126,7 @@ public class Weapon : MonoBehaviour
         var attacker = transform.root.GetComponent<BaseWarriorAgent>();
         if (victim == null || attacker == null) return false;
 
-        return victim.CurrentActionState == AgentActionStateType.Block;
+        return victim.CurrentActionState is AgentActionStateType.Block or AgentActionStateType.ReboundBlock;
     }
 
     private bool IsValidBlockDirection(Collider shieldCollider)

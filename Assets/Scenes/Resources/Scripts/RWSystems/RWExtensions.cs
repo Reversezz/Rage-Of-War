@@ -34,10 +34,9 @@ public static class RWExtensions
 
     public static string GetCurrentAnimationName(this Animator animator, int layerIndex)
     {
-        AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(layerIndex);
-
-        if (animator.IsInTransition(layerIndex) && animator.GetAnimatorTransitionInfo(layerIndex).normalizedTime >= 0.5f)
-            info = animator.GetNextAnimatorStateInfo(layerIndex);
+        AnimatorStateInfo info = animator.IsInTransition(layerIndex)
+                                 ? animator.GetNextAnimatorStateInfo(layerIndex) 
+                                   : animator.GetCurrentAnimatorStateInfo(layerIndex);
 
         foreach (string animName in AnimationsNames)
             if (info.IsName(animName)) return animName;

@@ -35,7 +35,7 @@ public sealed class AgentFootwork
     {
         if (!canStrafe)
         {
-            Reset();
+            Strafe = MovementControlFlags.Idle;
             return;
         }
 

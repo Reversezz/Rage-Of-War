@@ -13,7 +13,7 @@
   <VolumeSettings>
     <GeneralVolume intValue="70" />
     <EffectsVolume intValue="50" />
-    <MusicVolume intValue="35" />
+    <MusicVolume intValue="0" />
     <ButtonSounds boolValue="true" />
   </VolumeSettings>
 </RWMenu>

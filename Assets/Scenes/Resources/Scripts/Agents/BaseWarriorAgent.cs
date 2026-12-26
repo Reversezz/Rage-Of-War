@@ -40,6 +40,11 @@ public abstract class BaseWarriorAgent : BaseAgent
 
 
     private string[] ReadyTriggers = { "ReadyAttackUP", "ReadyAttackRIGHT", "ReadyAttackDOWN", "ReadyAttackLEFT" };
+    private string[] AttackTriggers = { "AttackUP", "AttackRIGHT", "AttackDOWN", "AttackLEFT" };
+    private string[] BlockTriggers = { "BlockUP", "BlockRIGHT", "BlockDOWN", "BlockLEFT", "UnBlock" };
+    private string[] ReboundAttackTriggers = { "ReboundAttackUP", "ReboundAttackRIGHT", "ReboundAttackLEFT", "ReboundAttackDOWN" };
+    private string[] BlockReboundTriggers = { "BlockUpRebound", "BlockRightRebound", "BlockLeftRebound", "BlockDownRebound" };
+
 
     public abstract Team Team { get; }
 
@@ -52,7 +57,7 @@ public abstract class BaseWarriorAgent : BaseAgent
     // - - -  ПОБЕДА (команда агента осталась последней) - - - 
     public event Action MyTeamWon;
 
-    public int GetTeammatesCount
+    public int GetAlliesCount
     {
         get
         {
@@ -146,7 +151,7 @@ public abstract class BaseWarriorAgent : BaseAgent
     {
         get
         {
-            if (CurrentActionState == AgentActionStateType.Windup || CurrentActionState == AgentActionStateType.Attack)
+            if (CurrentActionState is AgentActionStateType.Windup or AgentActionStateType.Attack)
             {
                 if (CurrentAnimName.Contains("UP"))         return AttackDirection.Up;
                 else if (CurrentAnimName.Contains("DOWN"))  return AttackDirection.Down;
@@ -163,7 +168,7 @@ public abstract class BaseWarriorAgent : BaseAgent
     {
         get
         {
-            if (CurrentActionState == AgentActionStateType.Block)
+            if (CurrentActionState is AgentActionStateType.Block or AgentActionStateType.ReboundBlock)
             {
                 if (CurrentAnimName.Contains("UP"))         return GuardDirection.Up;
                 else if (CurrentAnimName.Contains("DOWN"))  return GuardDirection.Down;
@@ -289,10 +294,22 @@ public abstract class BaseWarriorAgent : BaseAgent
     // --- ДЕЙСТВИЯ (ОБЕРТКИ ДЛЯ ТРИГГЕРОВ) ---
 
     private bool IsBlockOn;
+    /// <summary> Блокирует ли сейчас агент </summary>
+    protected bool IsBlocking => IsBlockOn;
+
+    public bool CanStartBlock
+    {
+        get
+        {
+            if (!this.InAttackAction()) return true;
+
+            // в переходе current ещё READY, его прогресс не считается
+            return !Animator.IsInTransition(1) && Animator.GetAnimationStateProgress(1) >= 0.8f;
+        }
+    }
+
     public void HoldBlock(GuardDirection direction)
     {
-        foreach (var t in ReadyTriggers) Animator.ResetTrigger(t);
-
         if (!IsBlockOn)
         {
             string triggerName = direction switch
@@ -303,16 +320,18 @@ public abstract class BaseWarriorAgent : BaseAgent
                 GuardDirection.Left => "BlockLEFT",
                 _ => null
             };
+            if (triggerName == null) return;
 
-            if (triggerName != null)
-            {
-                IsReadyTriggered = false; // Если мы прервали замах блоком
-                triggerReadyName = null; // очищаем замах, если прервали блоком
-                Animator.ResetTrigger("UnBlock"); // Очищаем очередь от отмены блока
+            // чистим очередь
+            foreach (var t in ReadyTriggers) Animator.ResetTrigger(t);
+            foreach (var t in AttackTriggers) Animator.ResetTrigger(t);
+            foreach (var t in BlockTriggers) Animator.ResetTrigger(t);
 
-                Animator.SetTrigger(triggerName);
-                IsBlockOn = true;
-            }
+            IsReadyTriggered = false;
+            triggerReadyName = null;
+
+            Animator.SetTrigger(triggerName);
+            IsBlockOn = true;
         }
     }
 
@@ -344,10 +363,13 @@ public abstract class BaseWarriorAgent : BaseAgent
         }            
     }
 
-    string triggerReadyName = null;
+    private string triggerReadyName = null;
     public void ReadyAttack(AttackDirection direction)
     {
+        // чистим очередь
         foreach (var t in ReadyTriggers) Animator.ResetTrigger(t);
+        foreach (var t in AttackTriggers) Animator.ResetTrigger(t);
+        foreach (var t in BlockTriggers) Animator.ResetTrigger(t);        
 
         triggerReadyName = direction switch
         {
@@ -360,6 +382,7 @@ public abstract class BaseWarriorAgent : BaseAgent
 
         if (triggerReadyName != null)
         {
+            IsBlockOn = false;
             Animator.SetTrigger(triggerReadyName);
             IsReadyTriggered = true;
         }
@@ -419,5 +442,21 @@ public abstract class BaseWarriorAgent : BaseAgent
                 triggerReadyName = null; // Очищаем при отскоке
             }
         }
+    }
+
+
+    public void CancelAny()
+    {
+        if (triggerReadyName == null) return;
+
+        foreach (var t in ReadyTriggers) Animator.ResetTrigger(t);
+        foreach (var t in AttackTriggers) Animator.ResetTrigger(t);
+        foreach (var t in BlockTriggers) Animator.ResetTrigger(t);
+
+        Animator.SetTrigger("CancelAny");
+
+        triggerReadyName = null;
+        IsBlockOn = false;
+        IsReadyTriggered = false;
     }
 }   

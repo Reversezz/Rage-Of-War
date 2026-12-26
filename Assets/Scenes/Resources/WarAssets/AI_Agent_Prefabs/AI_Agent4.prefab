@@ -2131,10 +2131,9 @@ MonoBehaviour:
   AnimSmoothTime: 0.12
   Hair: {fileID: 301650931556115084}
   Beard: {fileID: 5363501496654375644}
-  DistanceBetweenTheAgents: 1.6
+  DistanceBetweenTheAgents: 1.63
   AwarenessDistance: 2.52
   MinAttackDistance: 1.58
-  _talentBonus: 0
   _blockReleaseDelay: 0.12
   _debugDefense: 0
   _team: {fileID: 0}
