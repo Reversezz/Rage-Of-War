@@ -6121,10 +6121,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 542784424}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b58c665bf0988774e86a9727e0b271d9, type: 3}
+  m_Script: {fileID: 11500000, guid: dfb299c57a86eaa429ec6c5e06097afa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player3rdPersonCamera
-  _cinemachineCamera: {fileID: 542784425}
+  _cinemachineCamera: {fileID: 0}
 --- !u!1001 &567692010
 PrefabInstance:
   m_ObjectHideFlags: 0

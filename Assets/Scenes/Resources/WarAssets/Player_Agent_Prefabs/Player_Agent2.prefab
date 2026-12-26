@@ -1293,7 +1293,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1113916963364645424}
-  - component: {fileID: 5228585062570119389}
+  - component: {fileID: 9067550240205888939}
   m_Layer: 3
   m_Name: CameraRoot
   m_TagString: Untagged
@@ -1316,7 +1316,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6741430077063452926}
   m_LocalEulerAnglesHint: {x: 3.606, y: 2.42, z: 0.152}
---- !u!114 &5228585062570119389
+--- !u!114 &9067550240205888939
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1325,7 +1325,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3413576628267877220}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85db42e95345aaa40945cd96d9c95734, type: 3}
+  m_Script: {fileID: 11500000, guid: 16240a906078aa94e940e48b404c9088, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraRoot
 --- !u!1 &3627715918979718153
@@ -2415,7 +2415,7 @@ MonoBehaviour:
   Position: {x: 0, y: 0, z: 0}
   controller: {fileID: 5744057774129976375}
   _equipment: {fileID: 6490765159705176349}
-  _team: {fileID: 0}
+  _teamMaterial: {fileID: 0}
   _healthBar: {fileID: 0}
   playerCameraTarget: {fileID: 1113916963364645424}
   MouseSensitivity: 0.0555

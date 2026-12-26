@@ -7,13 +7,17 @@ public class BattleManager : MonoBehaviour
     public static BattleManager Instance;
     public BattleManager() => Instance = this;
 
-    
+    /// <summary> Время боя (dt) </summary>
+    public float BattleTime { get; private set; }
+
 
     public event Action<float> OnTick;
         
     private void Update()
     {
-        OnTick?.Invoke(Time.deltaTime);
+        float dt = Time.deltaTime;
+        BattleTime += dt;
+        OnTick?.Invoke(dt);
     }
 
 

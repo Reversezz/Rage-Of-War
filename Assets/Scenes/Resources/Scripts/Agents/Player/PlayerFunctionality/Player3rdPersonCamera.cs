@@ -8,6 +8,8 @@ public class Player3rdPersonCamera : MonoBehaviour
     private void OnEnable() => AgentSpawner.PlayerSpawned += OnPlayerSpawned;
     private void OnDisable() => AgentSpawner.PlayerSpawned -= OnPlayerSpawned;
 
+    private void Awake() => _cinemachineCamera = GetComponent<CinemachineCamera>();
+
     private void OnPlayerSpawned(PlayerAgent player)
     {
         PlayerCameraRoot cameraRoot = player.GetComponentInChildren<PlayerCameraRoot>();

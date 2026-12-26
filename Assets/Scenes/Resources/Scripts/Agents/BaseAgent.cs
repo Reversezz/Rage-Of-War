@@ -105,6 +105,9 @@ public abstract class BaseAgent : MonoBehaviour
             Animator.SetLayerWeight(1, 0f);
 
             Die?.Invoke();
+
+            this.transform.root.name += " (МЁРТВ)";
+
             return;
         }
     }

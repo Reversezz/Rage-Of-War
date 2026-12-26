@@ -14,7 +14,8 @@ public class PlayerAgent : BaseWarriorAgent
     [SerializeField] private Equipment _equipment;
 
     [Header("Команда")]
-    [SerializeField] private Material _team;
+    [SerializeField] private Material _teamMaterial;
+    private Team _team;
 
     [Header("UI")]
     [SerializeField] private UIPlayerHealthBar _healthBar;
@@ -51,8 +52,12 @@ public class PlayerAgent : BaseWarriorAgent
     private float _targetSpeed;
 
     public override Equipment Equipment => _equipment;
-    public override Team Team => (Team)_team;
-    public override void SetTeam(Material teamMaterial) => _team = teamMaterial;
+    public override Team Team => _team;
+    public override void SetTeam(Material teamMaterial)
+    {
+        _teamMaterial = teamMaterial;
+        _team = (Team)_teamMaterial;
+    }
 
 
     protected override void Awake()

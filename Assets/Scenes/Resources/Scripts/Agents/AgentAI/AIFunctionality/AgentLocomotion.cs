@@ -53,6 +53,10 @@ public sealed class AgentLocomotion
         Vector3 right = Vector3.Cross(Vector3.up, forward);   // для forward = (0,0,1) даёт (1,0,0)
         Vector3 horizontal = right * _velocity.x + forward * _velocity.y;
 
+        // Впереди нет земли — не шагаем
+        if (horizontal.sqrMagnitude > 0.01f && !Physics.Raycast(_transform.position + horizontal.normalized + Vector3.up, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore))
+            horizontal = Vector3.zero;
+
         _controller.Move((horizontal + Vector3.up * verticalVelocity) * dt);
 
         // 4. Анимация: скорость относительно ТЕЛА. Тело поворачивается к цели с задержкой (Slerp),

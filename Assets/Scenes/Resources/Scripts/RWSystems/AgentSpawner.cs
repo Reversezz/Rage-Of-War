@@ -8,7 +8,6 @@ public class AgentSpawner : MonoBehaviour
     [Header("Префабы (из Project)")]
     [SerializeField] private List<Agent> _agentPrefabList;
     [SerializeField] private List<PlayerAgent> _playerPrefabList;
-    //[SerializeField] private PlayerAgent _playerPrefab;
 
     [Header("Точки спавна команд (по одной на команду, до 5)")]
     [SerializeField] private Transform[] _spawnPoints;

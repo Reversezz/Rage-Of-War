@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 
@@ -57,37 +58,27 @@ public abstract class BaseWarriorAgent : BaseAgent
     // - - -  ПОБЕДА (команда агента осталась последней) - - - 
     public event Action MyTeamWon;
 
-    public int GetAlliesCount
+    public List<BaseWarriorAgent> GetAllyAgents => GetActiveAgents.Select(agent => (BaseWarriorAgent)agent)
+                                                     .Where(agent => this.Team == agent.Team).ToList();
+
+    public List<BaseWarriorAgent> GetEnemyAgents => GetActiveAgents.Select(agent => (BaseWarriorAgent)agent)
+                                                     .Where(agent => this.Team != agent.Team).ToList();
+
+    public int GetAlliesCount => CountActive(allies: true);
+    public int GetEnemyCount => CountActive(allies: false);
+
+    private int CountActive(bool allies)
     {
-        get
-        {
-            int count = 0;
-            foreach (var agent in GetActiveAgents)
-            {
-                if (this.Team == ((BaseWarriorAgent)agent).Team)
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
+        Team myTeam = Team;
+        int count = 0;
+
+        foreach (BaseAgent agent in AllAgents)
+            if (agent.IsAlive && (((BaseWarriorAgent)agent).Team == myTeam) == allies)
+                count++;
+
+        return count;
     }
 
-    public int GetEnemyCount
-    {
-        get
-        {
-            int count = 0;
-            foreach (var agent in GetActiveAgents)
-            {
-                if (this.Team != ((BaseWarriorAgent)agent).Team)
-                {
-                    count++;
-                }
-            }
-            return count;
-        }
-    }
 
     /// <summary> Если агент — игрок </summary>
     public bool IsPlayer
@@ -191,6 +182,7 @@ public abstract class BaseWarriorAgent : BaseAgent
             return new Vector3(v.x, 0f, v.z).magnitude;
         }        
     }
+    public Vector3 Velocity => _characterController.velocity;
 
     private bool IsWon = false;
 
