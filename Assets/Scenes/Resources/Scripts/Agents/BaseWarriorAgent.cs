@@ -64,6 +64,28 @@ public abstract class BaseWarriorAgent : BaseAgent
     public List<BaseWarriorAgent> GetEnemyAgents => GetActiveAgents.Select(agent => (BaseWarriorAgent)agent)
                                                      .Where(agent => this.Team != agent.Team).ToList();
 
+
+    public List<BaseWarriorAgent> GetNearbyAgents(float radius)
+    {
+        List<BaseWarriorAgent> result = new();
+        radius *= radius; // квадрат
+
+        if (GetActiveAgents == null || GetActiveAgents.Count < 1) { return result; }
+
+        foreach (BaseAgent baseAgent in GetActiveAgents)
+        {
+            if (baseAgent == null) continue;
+
+            BaseWarriorAgent recievedAgent = (BaseWarriorAgent) baseAgent;
+            float distanceToAnyAgent = (recievedAgent.Position - this.Position).sqrMagnitude;
+
+            if (distanceToAnyAgent <= radius) result.Add((BaseWarriorAgent)baseAgent);
+        }
+
+        return result;
+    }
+
+
     public int GetAlliesCount => CountActive(allies: true);
     public int GetEnemyCount => CountActive(allies: false);
 
@@ -72,8 +94,8 @@ public abstract class BaseWarriorAgent : BaseAgent
         Team myTeam = Team;
         int count = 0;
 
-        foreach (BaseAgent agent in AllAgents)
-            if (agent.IsAlive && (((BaseWarriorAgent)agent).Team == myTeam) == allies)
+        foreach (BaseAgent agent in GetActiveAgents)
+            if ((((BaseWarriorAgent)agent).Team == myTeam) == allies)
                 count++;
 
         return count;

@@ -108,14 +108,29 @@ public partial class Agent
 
         bool avoidGuard = enemyGuard != GuardDirection.None && Random.value < _agentCognitiveAbilities.Perception / 100f;
 
-        int start = Random.Range(0, AttackDirections.Length);
-        for (int i = 0; i < AttackDirections.Length; i++)
+        // Если в плотном строю — выгоднее и практичнее наносить удары сверху или снизу
+        if (GetNearbyAgents(radius: 2f).Count >= 5)
         {
-            AttackDirection dir = AttackDirections[(start + i) % AttackDirections.Length];
-            if (!avoidGuard || dir.GetRelevantBlockDirectionFromAttackDirection() != enemyGuard)
-                return dir;
+            AttackDirection dir = (Random.value < 0.5f) ? AttackDirection.Up : AttackDirection.Down;
+            if (!avoidGuard) return dir;
+            else
+            {
+                if (dir.GetRelevantBlockDirectionFromAttackDirection() != enemyGuard) return dir;
+                else return (dir == AttackDirection.Up) ? AttackDirection.Down : AttackDirection.Up;
+            }
         }
-        return AttackDirections[start];
+        // Рандомный удар с любой стороны
+        else
+        {
+            int start = Random.Range(0, AttackDirections.Length);
+            for (int i = 0; i < AttackDirections.Length; i++)
+            {
+                AttackDirection dir = AttackDirections[(start + i) % AttackDirections.Length];
+                if (!avoidGuard || dir.GetRelevantBlockDirectionFromAttackDirection() != enemyGuard)
+                    return dir;
+            }
+            return AttackDirections[start];
+        }        
     }
 
     /// <summary> Пауза между атаками: хладнокровный выбирает момент дольше, торопыга бьёт чаще. </summary>
