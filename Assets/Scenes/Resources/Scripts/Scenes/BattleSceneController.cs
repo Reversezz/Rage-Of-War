@@ -1,10 +1,13 @@
-﻿using System.Collections;
+﻿using Mono.Cecil;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class BattleSceneController : MonoBehaviour
 {
     private PlayerAgent _player;
+
+    public RWSoundManager _battleSoundManager;
 
     [SerializeField] private float _delayAfterDeath = 3f;
     [SerializeField] private float _delayAfterAnyTeamWon = 5f;
@@ -16,6 +19,13 @@ public class BattleSceneController : MonoBehaviour
         AgentSpawner.PlayerSpawned -= OnPlayerSpawned;
         if (_player != null) { _player.Die -= OnPlayerDied; _player.MyTeamWon -= OnPlayerWon; }
     }
+
+    private void Start()
+    {
+        _battleSoundManager.ApplyMusicVolume();
+        _battleSoundManager.PlayMusicLoop(SoundLibrary.BattleMusic);
+    }
+
 
     private void OnPlayerSpawned(PlayerAgent player)
     {

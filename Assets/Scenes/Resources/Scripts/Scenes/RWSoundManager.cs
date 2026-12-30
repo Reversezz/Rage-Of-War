@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class MenuSoundManager : MonoBehaviour
+public class RWSoundManager : MonoBehaviour
 {
     [SerializeField] private AudioSource _source;
 
@@ -15,7 +15,7 @@ public class MenuSoundManager : MonoBehaviour
         _musicBaseVolume = _source.volume;
     }
 
-    public void ApplyVolume() => _musicSource.volume = _musicBaseVolume * GameSettings.MusicFactor;
+    public void ApplyMusicVolume() => _musicSource.volume = _musicBaseVolume * GameSettings.MusicFactor;
 
     private AudioClip _lastMusic;
     private Coroutine _musicRoutine;
@@ -39,6 +39,14 @@ public class MenuSoundManager : MonoBehaviour
         if (_musicRoutine != null) StopCoroutine(_musicRoutine);
         _musicRoutine = StartCoroutine(MusicLoop(clips));
     }
+    /// <summary> Играет выбранный трек по кругу. </summary>
+    public void PlayMusicLoop(AudioClip clip)
+    {
+        if (clip == null) return;
+        if (_musicRoutine != null) StopCoroutine(_musicRoutine);
+
+        _musicRoutine = StartCoroutine(MusicLoop(clip));
+    }
 
     private IEnumerator MusicLoop(AudioClip[] clips)
     {
@@ -48,6 +56,18 @@ public class MenuSoundManager : MonoBehaviour
             _lastMusic = next;
 
             _musicSource.clip = next;
+            _musicSource.Play();
+
+            yield return null; // isPlaying становится true только после этого кадра
+            yield return new WaitWhile(() => _musicSource.isPlaying);
+        }
+    }
+
+    private IEnumerator MusicLoop(AudioClip clip)
+    {
+        while (true)
+        {
+            _musicSource.clip = clip;
             _musicSource.Play();
 
             yield return null; // isPlaying становится true только после этого кадра

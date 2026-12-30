@@ -189,13 +189,12 @@ public partial class Agent
     private void OnAttackedBy(BaseWarriorAgent attacker)
     {
         if (IsDead || attacker == null || attacker.IsDead || attacker.Team == Team) return;
-        if (attacker == TargetAgent) return;
-        if (this.InAttackAction()) return;
+        if (attacker == TargetAgent || _faceDirection != Vector3.zero || this.InAttackAction()) return;
 
         if (TargetAgent == null) { TargetAgent = attacker; _hearing.Cancel(); return; }
 
         Log($"меня бьёт {attacker.name}");
-        if (Time.time > _targetLockedUntil && Random.value > 0.5f) SwitchTarget(attacker);
+        if (BattleManager.Instance.BattleTime > _targetLockedUntil && Random.value > 0.5f) SwitchTarget(attacker);
     }
 }
 

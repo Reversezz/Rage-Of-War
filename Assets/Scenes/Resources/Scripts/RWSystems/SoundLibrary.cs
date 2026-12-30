@@ -14,13 +14,14 @@ public class SoundLibrary
 
 
     // Звуки меню
-    public static AudioClip[] MenuMusics => Resources.LoadAll<AudioClip>("Sounds/Menu/Music");
+    public static AudioClip[] MenuMusics => Resources.LoadAll<AudioClip>("Sounds/Menu/Music/MenuMusic");
+    public static AudioClip BattleMusic => Resources.LoadAll<AudioClip>("Sounds/Menu/Music/BattleMusic")[0];
 
     public static AudioClip HoverButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonSelect")[0];
     public static AudioClip ClickButtonSound => Resources.LoadAll<AudioClip>("Sounds/Menu/ButtonPressed")[0];
     public static AudioClip SliderMoveSound => Resources.LoadAll<AudioClip>("Sounds/Menu/SliderMove")[0];
 
-
+        
 
     /// <summary> Возвращает рандомный звук из выбранного массива звуков </summary>
     public static AudioClip GetRandom(AudioClip[] clips)

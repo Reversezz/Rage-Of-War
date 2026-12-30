@@ -28,7 +28,8 @@ public class Weapon : MonoBehaviour
     };
 
     public event Action<AttackCollisionData, bool> OnWeaponHit;
-    public event Action<Weapon> OnShieldBlocked;
+    public event Action OnShieldBlocked;
+    public event Action<Weapon> OnBodyHit;
     public event Action<Collider> OnObstacleHit;
 
 
@@ -75,7 +76,7 @@ public class Weapon : MonoBehaviour
                 {
                     if (IsValidBlockDirection(shield))
                     {
-                        enemyShield.ReceiveBlock(this);
+                        enemyShield.ReceiveBlock();
                         return SwingHitResult.Shield;
                     }
                     else
@@ -83,7 +84,7 @@ public class Weapon : MonoBehaviour
                         // Незначительный урон из-за неправильно поставленного блока
                         OnWeaponHit?.Invoke(CreateData(shield), true);
                         
-                        enemyShield.ReceiveBlock(this);
+                        enemyShield.ReceiveBlock();
                         return SwingHitResult.Shield;
                     }
                 }
@@ -93,12 +94,15 @@ public class Weapon : MonoBehaviour
                 else
                 {
                     OnWeaponHit?.Invoke(CreateData(shield), false);
-                    return SwingHitResult.AgentBody;
-                }                
-            }
 
-            // OnWeaponHit для заблокированного удара больше не вызывается:
-            // иначе будущий TakeDamage в обработчике нанесёт урон сквозь блок.            
+                    if (shield.transform.root.TryGetComponent(out BaseWarriorAgent victim))
+                    {
+                        victim.Equipment.Weapon.ReceiveBodyHit(this);
+                    }                        
+
+                    return SwingHitResult.AgentBody;
+                }
+            }        
         }
 
         // Попал в тело, наносится урон
@@ -106,6 +110,12 @@ public class Weapon : MonoBehaviour
         {                
             _hasHitThisSwing = true;
             OnWeaponHit?.Invoke(CreateData(agent), false);
+
+            if (agent.transform.root.TryGetComponent(out BaseWarriorAgent victim) && victim.Equipment.Weapon != null)
+            {
+                victim.Equipment.Weapon.ReceiveBodyHit(this);
+            }
+
             return SwingHitResult.AgentBody;
         }
 
@@ -152,8 +162,13 @@ public class Weapon : MonoBehaviour
     }
 
     // Вызывается атакующим мечом
-    private void ReceiveBlock(Weapon attackerWeapon)
+    private void ReceiveBlock()
     {
-        OnShieldBlocked?.Invoke(attackerWeapon);
+        OnShieldBlocked?.Invoke();
+    }
+
+    private void ReceiveBodyHit(Weapon weapon)
+    {
+        OnBodyHit?.Invoke(weapon);
     }
 }

@@ -71,7 +71,7 @@ public abstract class BaseAgent : MonoBehaviour
     // Список агентов (статичные свойства, чтоб можно было откуда угодно узнать, сколько агентов на поле)
     private static readonly List<BaseAgent> _agentsList = new();
     public static List<BaseAgent> AllAgents => _agentsList;
-    public static List<BaseAgent> GetActiveAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Active).ToList<BaseAgent>();
+    public static List<BaseAgent> GetActiveAgents  => _agentsList.Where(agent => agent.AgentState == AgentState.Active).ToList<BaseAgent>();
     public static List<BaseAgent> GetDeadAgents => _agentsList.Where(agent => agent.AgentState == AgentState.Killed).ToList<BaseAgent>();
 
 

@@ -248,6 +248,8 @@ public partial class Agent : BaseWarriorAgent
         Vector3 toTarget = TargetAgent.transform.position - transform.position;
         toTarget.y = 0f;
         distance = toTarget.magnitude;
+        
+        if (controller == null) return;
 
         Vector3 direction = distance > 0.0001f ? toTarget / distance : transform.forward;
         Vector3 forward = _faceDirection != Vector3.zero ? _faceDirection : direction;

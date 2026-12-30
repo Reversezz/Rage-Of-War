@@ -14,13 +14,13 @@ public abstract class BaseWarriorAgent : BaseAgent
         if (IsReadyTriggered != false)        IsReadyTriggered = false;
         if (IsBlockOn != false)               IsBlockOn = false;
         if (triggerReadyName != null)         triggerReadyName = null;
+
+        // Отключаем коллайдер агента
+        if (TryGetComponent(out CharacterController cc)) cc.enabled = false;
     }
 
     private void OnDead()
     {
-        // Отключаем коллайдер агента
-        if (TryGetComponent(out CharacterController cc)) cc.enabled = false;
-
         // Отключаем зрение агента (на игроке не сработает, потому что на нём нет RayCast)
         if (TryGetComponent(out RayCast r)) r.enabled = false;
 
@@ -40,11 +40,12 @@ public abstract class BaseWarriorAgent : BaseAgent
     }
 
 
-    private string[] ReadyTriggers = { "ReadyAttackUP", "ReadyAttackRIGHT", "ReadyAttackDOWN", "ReadyAttackLEFT" };
-    private string[] AttackTriggers = { "AttackUP", "AttackRIGHT", "AttackDOWN", "AttackLEFT" };
-    private string[] BlockTriggers = { "BlockUP", "BlockRIGHT", "BlockDOWN", "BlockLEFT", "UnBlock" };
-    private string[] ReboundAttackTriggers = { "ReboundAttackUP", "ReboundAttackRIGHT", "ReboundAttackLEFT", "ReboundAttackDOWN" };
-    private string[] BlockReboundTriggers = { "BlockUpRebound", "BlockRightRebound", "BlockLeftRebound", "BlockDownRebound" };
+    private readonly string[] ReadyTriggers = { "ReadyAttackUP", "ReadyAttackRIGHT", "ReadyAttackDOWN", "ReadyAttackLEFT" };
+    private readonly string[] AttackTriggers = { "AttackUP", "AttackRIGHT", "AttackDOWN", "AttackLEFT" };
+    private readonly string[] BlockTriggers = { "BlockUP", "BlockRIGHT", "BlockDOWN", "BlockLEFT", "UnBlock" };
+    private readonly string[] ReboundAttackTriggers = { "ReboundAttackUP", "ReboundAttackRIGHT", "ReboundAttackLEFT", "ReboundAttackDOWN" };
+    private readonly string[] BlockReboundTriggers = { "BlockUpRebound", "BlockRightRebound", "BlockLeftRebound", "BlockDownRebound" };
+    private readonly string[] ImpactTriggers = { "BlowImpactUP", "BlowImpactUPfromBack", "BlowImpactDOWN", "BlowImpactDOWNfromBack", "BlowImpactRIGHT", "BlowImpactLEFT" };
 
 
     public abstract Team Team { get; }
@@ -65,21 +66,16 @@ public abstract class BaseWarriorAgent : BaseAgent
                                                      .Where(agent => this.Team != agent.Team).ToList();
 
 
-    public List<BaseWarriorAgent> GetNearbyAgents(float radius)
+    public List<BaseWarriorAgent> GetNearbyAgents(float radius) => GetNearbyAgents(Position, radius);
+
+    public List<BaseWarriorAgent> GetNearbyAgents(Vector3 point, float radius)
     {
         List<BaseWarriorAgent> result = new();
-        radius *= radius; // квадрат
-
-        if (GetActiveAgents == null || GetActiveAgents.Count < 1) { return result; }
 
         foreach (BaseAgent baseAgent in GetActiveAgents)
         {
-            if (baseAgent == null) continue;
-
-            BaseWarriorAgent recievedAgent = (BaseWarriorAgent) baseAgent;
-            float distanceToAnyAgent = (recievedAgent.Position - this.Position).sqrMagnitude;
-
-            if (distanceToAnyAgent <= radius) result.Add((BaseWarriorAgent)baseAgent);
+            var agent = (BaseWarriorAgent)baseAgent;
+            if ((agent.Position - point).sqrMagnitude <= radius * radius) result.Add(agent);
         }
 
         return result;
@@ -206,6 +202,9 @@ public abstract class BaseWarriorAgent : BaseAgent
     }
     public Vector3 Velocity => _characterController.velocity;
 
+    private int _agentHeight;
+    public int AgentHeight => _agentHeight;
+
     private bool IsWon = false;
 
     // Флаг, чтобы агент знали, можно ли начинать новый замах
@@ -233,6 +232,7 @@ public abstract class BaseWarriorAgent : BaseAgent
             if (BW_Equipment.Weapon != null)
             {
                 BW_Equipment.Weapon.OnWeaponHit += Weapon_OnWeaponHit;
+                BW_Equipment.Weapon.OnBodyHit += Agent_OnBodyHit;
                 BW_Equipment.Weapon.OnObstacleHit += Weapon_OnObstacleHit;
             }
             else throw new Exception($"У агента {BW_Equipment.transform.root.name}: Weapon == null");
@@ -242,8 +242,12 @@ public abstract class BaseWarriorAgent : BaseAgent
         }
 
         FixedHP = Health;
+
+        // Рост агента
+        if (TryGetComponent(out AgentBodySize agentBodySize))
+        { _agentHeight = AgentHeight; }
     }
-    
+
     protected string CurrentAnimName = string.Empty;
     private int FixedHP;
     protected override void OnTick(float dt)
@@ -349,7 +353,7 @@ public abstract class BaseWarriorAgent : BaseAgent
         }
     }
 
-    private void Shield_OnShieldBlocked(Weapon attackerWeapon)
+    private void Shield_OnShieldBlocked()
     {
         string reboundTrigger = GuardDirection switch
         {
@@ -380,6 +384,8 @@ public abstract class BaseWarriorAgent : BaseAgent
     private string triggerReadyName = null;
     public void ReadyAttack(AttackDirection direction)
     {
+        if (BattleManager.Instance.BattleTime < _stunnedUntil) return;
+
         // чистим очередь
         foreach (var t in ReadyTriggers) Animator.ResetTrigger(t);
         foreach (var t in AttackTriggers) Animator.ResetTrigger(t);
@@ -458,6 +464,53 @@ public abstract class BaseWarriorAgent : BaseAgent
         }
     }
 
+    private const float HitStunTime = 0.15f;
+    private float _stunnedUntil;
+
+    private void Agent_OnBodyHit(Weapon attackerWeapon)
+    {
+        if (IsDead) return;
+                
+        var attacker = (BaseWarriorAgent)attackerWeapon.transform.root;
+
+        // Чтоб союзники не дёргались
+        if (!GameSettings.Current.FriendlyDamage && attacker.Team == Team) return;
+
+        Vector3 local = this.transform.InverseTransformDirection(attacker.transform.position - this.transform.position);
+        float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg; // 0 спереди, +90 справа
+        AttackDirection dir = attacker.AttackDirection;
+
+        string trigger;
+
+        // враг спереди
+        if (Mathf.Abs(angle) <= 45f) 
+            trigger = Pick(dir, "BlowImpactUP", "BlowImpactDOWN", "BlowImpactRIGHT", "BlowImpactLEFT");
+
+        // враг сзади
+        else if (Mathf.Abs(angle) >= 135f) 
+            trigger = Pick(dir, "BlowImpactUPfromBack", "BlowImpactDOWNfromBack", "BlowImpactLEFT", "BlowImpactRIGHT");
+
+        // враг справа
+        else if (angle > 0f) trigger = Pick(dir, "BlowImpactLEFT", "BlowImpactLEFT", "BlowImpactDOWN", "BlowImpactUPfromBack");
+
+        // враг слева
+        else trigger = Pick(dir, "BlowImpactRIGHT", "BlowImpactRIGHT", "BlowImpactUPfromBack", "BlowImpactDOWN");
+        
+        // Эффект стана
+        _stunnedUntil = BattleManager.Instance.BattleTime + HitStunTime;
+        CancelAny(); // если ударили — не может продолжать атаку например
+
+        Animator.SetTrigger(trigger);
+    }
+
+    private string Pick(AttackDirection direction, string up, string down, string right, string left) => direction switch    
+    {
+        AttackDirection.Up => up,
+        AttackDirection.Down => down,
+        AttackDirection.Right => right,
+        AttackDirection.Left => left,
+        _ => null
+    };
 
     public void CancelAny()
     {

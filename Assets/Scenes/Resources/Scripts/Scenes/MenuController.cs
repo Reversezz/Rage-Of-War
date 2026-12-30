@@ -10,7 +10,7 @@ public class MenuController : MonoBehaviour
     private void Awake() => Instance = this;
 
 
-    public MenuSoundManager _soundManager;
+    public RWSoundManager _soundManager;
         
     public static event Action OnSettingsChanged;
 
@@ -27,8 +27,8 @@ public class MenuController : MonoBehaviour
         MenuSettings.LoadFromConfig(); // до подписок
         RefreshLanguageButton();
         OnSettingsChanged += SaveSettings;
-        _soundManager.ApplyVolume();
 
+        _soundManager.ApplyMusicVolume();
         _soundManager.PlayMusicLoop(SoundLibrary.MenuMusics);
 
         // Подписки (настройки игры)
@@ -69,7 +69,7 @@ public class MenuController : MonoBehaviour
     {
         MenuSettings.ReadFromUI();
         GameSettings.ApplyAudio();
-        _soundManager.ApplyVolume();
+        _soundManager.ApplyMusicVolume();
     }
 
     private void OnEnable() => Localization.LanguageChanged += RefreshLanguageButton;

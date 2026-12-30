@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary> Выбор цели и боевое движение. </summary>
 public partial class Agent
 {
-    private const float TargetSearchRadius = 12f;
+    private const float TargetSearchRadius = 10f;
     private const int MaxAttackersPerTarget = 4;
     private const float CloseCombat = 2.5f;
 
@@ -14,7 +15,7 @@ public partial class Agent
     {
         if (BattleManager.Instance.BattleTime < _nextTargetSearch) return;
         _nextTargetSearch = BattleManager.Instance.BattleTime + 0.5f;
-        if (TargetAgent != null && (this.InAttackAction() || BattleManager.Instance.BattleTime < _targetLockedUntil)) return;
+        if (TargetAgent != null && (this.InAttackAction() || BattleManager.Instance.BattleTime < _targetLockedUntil) && _faceDirection != Vector3.zero) return;
 
         BaseWarriorAgent best = null;
         float bestScore = float.MaxValue;
@@ -73,8 +74,9 @@ public partial class Agent
             Vector3 toRally = Flat(_tactics.RallyPoint - transform.position);
 
             // Далеко бежать и враг не вплотную: разворачиваемся и бежим лицом к своим
-            if (distance > CloseCombat && toRally.magnitude > 5f)
+            if (toRally.magnitude > 5f)
             {
+                SwitchTargetInRadius(_tactics.RallyPoint, radius: 5f);
                 _faceDirection = toRally.normalized;
                 MovementControlFlags = MovementControlFlags.RunForward;
                 return;
@@ -117,6 +119,17 @@ public partial class Agent
         //direction += Vector3.ClampMagnitude(toCenter / 8f, 0.7f);
 
         return direction;
+    }
+
+    private void SwitchTargetInRadius(Vector3 point, float radius)
+    {
+        // цель уже возле точки сбора, не меняем
+        if ((TargetAgent.Position - point).sqrMagnitude <= radius * radius) return;
+
+        List<BaseWarriorAgent> enemies = GetNearbyAgents(point, radius);
+        enemies.RemoveAll(a => a.Team == Team);
+
+        if (enemies.Count > 0) SwitchTarget(enemies[Random.Range(0, enemies.Count)]);
     }
 
     private static Vector3 Flat(Vector3 v) => new(v.x, 0f, v.z);

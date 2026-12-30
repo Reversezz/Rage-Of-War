@@ -42,12 +42,14 @@ public partial class Agent
         EndDefense();                          // старые решения защиты относились к прошлому врагу
         StartAttackCooldown(0.3f);
         if (IsReadyTriggered) CancelAny(); // как в LoseTarget: не зависаем в замахе
-        _targetLockedUntil = Time.time + TargetLockTime;
+        _targetLockedUntil = BattleManager.Instance.BattleTime + TargetLockTime;
     }
 
     /// <summary> Нет цели. Приоритет: звук → осмотр местности → стоим (врагов не осталось). </summary>
     private void Investigate(float dt, float gravityY)
     {
+        if (controller == null) return;
+
         MovementControlFlags = MovementControlFlags.Idle;
         Vector3 forward = transform.forward;
 
