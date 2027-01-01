@@ -110,8 +110,6 @@ public class PlayerAgent : BaseWarriorAgent
         if (this.IsDead) return;
         base.OnTick(dt);
 
-        Debug.Log($"Текущий способ блока: {GameSettings.Current.BlockControl}");
-
         AgentGravity.AgentGravityUpdate(dt);
 
         Movement(dt);
@@ -166,6 +164,8 @@ public class PlayerAgent : BaseWarriorAgent
         {
             UnBlock();
         }
+
+        BattleSceneController.AgentsOnTickCountCalls++;
     }
 
 

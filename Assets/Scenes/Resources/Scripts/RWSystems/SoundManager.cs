@@ -2,10 +2,13 @@
 
 public class SoundManager : MonoBehaviour
 {
+    private PlayerAgent playerAgent;
+
     public BaseWarriorAgent agent;
     private void Start()
     {
         if (agent == null) agent = GetComponent<BaseWarriorAgent>();
+        if (playerAgent == null) playerAgent = FindAnyObjectByType<PlayerAgent>();
     }
 
     [Header("Шаги")]
@@ -41,7 +44,7 @@ public class SoundManager : MonoBehaviour
 
         // Звук прозвучал в мире
         SoundLibrary.Emit(SoundLibrary.SoundType.Footstep, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, Random.Range(0.3f, 0.5f) * GameSettings.EffectsFactor);
+        AudioSource.PlayClipAtPoint(clip, agent.Position, agent.GetSoundVolumeFromDistance(playerAgent, SoundLibrary.SoundType.Footstep, Random.Range(0.3f, 0.5f)) * GameSettings.EffectsFactor);
     }
 
     private void OnDeathScream()
@@ -50,7 +53,7 @@ public class SoundManager : MonoBehaviour
         if (clip == null) return;
 
         SoundLibrary.Emit(SoundLibrary.SoundType.DeathScream, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.4f * GameSettings.EffectsFactor);
+        AudioSource.PlayClipAtPoint(clip, agent.Position, agent.GetSoundVolumeFromDistance(playerAgent, SoundLibrary.SoundType.Footstep, 0.45f) * GameSettings.EffectsFactor);
     }
 
     private void OnFallToGround()
@@ -59,6 +62,6 @@ public class SoundManager : MonoBehaviour
         if (clip == null) return;
 
         SoundLibrary.Emit(SoundLibrary.SoundType.FallToGround, agent);
-        AudioSource.PlayClipAtPoint(clip, agent.Position, volume: 0.76f * GameSettings.EffectsFactor);
+        AudioSource.PlayClipAtPoint(clip, agent.Position, agent.GetSoundVolumeFromDistance(playerAgent, SoundLibrary.SoundType.Footstep, 0.76f) * GameSettings.EffectsFactor);
     }
 }

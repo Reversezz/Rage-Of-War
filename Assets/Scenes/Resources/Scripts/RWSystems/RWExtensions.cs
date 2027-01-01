@@ -149,4 +149,23 @@ public static class RWExtensions
     {
         AudioSource.PlayClipAtPoint(sound, agent.Position, volume * GameSettings.EffectsFactor);
     }
+
+    public static float GetSoundVolumeFromDistance(this BaseWarriorAgent thisAgent, BaseWarriorAgent agent, SoundLibrary.SoundType soundType)
+    {
+        float sqrDistance = (agent.Position - thisAgent.Position).sqrMagnitude;
+        float soundVolume = SoundLibrary.GetSoundVolumeFromHisType(soundType);
+
+        if (sqrDistance > soundVolume * soundVolume) return 0f;
+        else return Mathf.Clamp01(1f - sqrDistance / (soundVolume * soundVolume));        
+    }
+
+    public static float GetSoundVolumeFromDistance(this BaseWarriorAgent thisAgent, BaseWarriorAgent agent, SoundLibrary.SoundType soundType, float startVolume)
+    {
+        float sqrDistance = (agent.Position - thisAgent.Position).sqrMagnitude;
+        float soundVolume = SoundLibrary.GetSoundVolumeFromHisType(soundType);
+        soundVolume += Mathf.Clamp(40f-soundVolume, 0f, 40f);
+
+        if (sqrDistance > (soundVolume * soundVolume)) return 0f;
+        else return Mathf.Clamp01(startVolume - sqrDistance / (soundVolume * soundVolume));
+    }
 }

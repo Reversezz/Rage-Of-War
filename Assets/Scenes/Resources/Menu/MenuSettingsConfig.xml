@@ -1,19 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RWMenu>
   <GeneralSettings>
-    <Screen>2560 x 1440</Screen>
+    <Screen>1920 x 1080</Screen>
     <Language strValue="Russian" />
   </GeneralSettings>
   <GameSettings>
-    <MouseSensitivity floatValue="0.5989281" />
-    <ThirdPersonView intValue="82" />
+    <MouseSensitivity floatValue="0.50" />
+    <ThirdPersonView intValue="75" />
     <BlockControlMethod strValue="Automatic" />
     <FriendlyDamage boolValue="false" />
   </GameSettings>
   <VolumeSettings>
-    <GeneralVolume intValue="70" />
-    <EffectsVolume intValue="50" />
-    <MusicVolume intValue="10" />
+    <GeneralVolume intValue="100" />
+    <EffectsVolume intValue="100" />
+    <MusicVolume intValue="100" />
     <ButtonSounds boolValue="true" />
   </VolumeSettings>
 </RWMenu>

@@ -22,10 +22,6 @@ public partial class Agent : BaseWarriorAgent
     private AgentLocomotion _locomotion;
     private AgentFootwork _footwork;
 
-    private AIAgentTactics _tactics;
-    private bool _chasing;
-    private const float ChaseStartDistance = 2.5f;
-
     [Header("Волосы")]
     public Transform Hair;
     public Transform Beard;
@@ -92,8 +88,6 @@ public partial class Agent : BaseWarriorAgent
 
         _locomotion = new AgentLocomotion(transform, controller, Animator);
         _footwork = new AgentFootwork();
-
-        _tactics = new AIAgentTactics();
 
         _hearing = new AgentHearing();
         _search = new AgentSearch(() => GetEnemyCount > 0);
@@ -173,7 +167,7 @@ public partial class Agent : BaseWarriorAgent
     // ========
     protected override void OnTick(float dt)
     {
-        if (this.IsDead) return;
+        if (this.IsDead && controller.enabled == false) return;
         base.OnTick(dt);
 
         AgentGravity.AgentGravityUpdate(dt);
@@ -200,6 +194,8 @@ public partial class Agent : BaseWarriorAgent
 
         UpdateDefense(dt, distance);
         UpdateOffense(dt, distance);
+        
+        BattleSceneController.AgentsOnTickCountCalls++;
     }
 
 
@@ -237,7 +233,7 @@ public partial class Agent : BaseWarriorAgent
         if (TargetAgent == null)
         {
             distance = 0f;
-            Investigate(dt, gravityY);
+            if (controller.enabled != false) Investigate(dt, gravityY);
             return;
         }
 
@@ -249,7 +245,7 @@ public partial class Agent : BaseWarriorAgent
         toTarget.y = 0f;
         distance = toTarget.magnitude;
         
-        if (controller == null) return;
+        if (controller.enabled == false) return;
 
         Vector3 direction = distance > 0.0001f ? toTarget / distance : transform.forward;
         Vector3 forward = _faceDirection != Vector3.zero ? _faceDirection : direction;

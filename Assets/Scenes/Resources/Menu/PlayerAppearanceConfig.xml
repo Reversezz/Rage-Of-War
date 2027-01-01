@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <PAConfig>
-  <Height floatValue="1.11" />
-  <Skin intValue="2" />
-  <Hair intValue="10" />
-  <Beard intValue="5" />
-  <HairColor intValue="2" />
+  <Height floatValue="1.00" />
+  <Skin intValue="1" />
+  <Hair intValue="1" />
+  <Beard intValue="1" />
+  <HairColor intValue="1" />
 </PAConfig>

@@ -106,6 +106,8 @@ public class MenuController : MonoBehaviour
         SceneManager.LoadScene(RWScene.BattleMap1);
     }
 
+    public void ExitGame() => Application.Quit();
+
 
     public void OnGithubButtonPressed() => Application.OpenURL("https://github.com/Reversezz");
     public void OnBoostyButtonPressed() => Application.OpenURL("https://boosty.to/reversezz");

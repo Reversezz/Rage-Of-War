@@ -8,7 +8,7 @@ public class SoundLibrary
     public static AudioClip[] Footsteps => Resources.LoadAll<AudioClip>("Sounds/Footsteps");
     public static AudioClip[] DeathScreams => Resources.LoadAll<AudioClip>("Sounds/DeathScreams");
     public static AudioClip FallToGround => Resources.LoadAll<AudioClip>("Sounds/FallToGround")[0];
-    public static AudioClip SwordSlash => Resources.LoadAll<AudioClip>("Sounds/SwordSlashes")[0];
+    public static AudioClip[] SwordSlash => Resources.LoadAll<AudioClip>("Sounds/SwordSlashes");
     public static AudioClip[] ShieldBlocks => Resources.LoadAll<AudioClip>("Sounds/ShieldBlock");
 
 

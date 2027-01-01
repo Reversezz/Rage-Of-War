@@ -48,7 +48,7 @@ public partial class Agent
     /// <summary> Нет цели. Приоритет: звук → осмотр местности → стоим (врагов не осталось). </summary>
     private void Investigate(float dt, float gravityY)
     {
-        if (controller == null) return;
+        if (controller.enabled == false) return;
 
         MovementControlFlags = MovementControlFlags.Idle;
         Vector3 forward = transform.forward;

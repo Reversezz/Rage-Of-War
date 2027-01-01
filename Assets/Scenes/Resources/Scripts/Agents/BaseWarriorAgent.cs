@@ -213,6 +213,8 @@ public abstract class BaseWarriorAgent : BaseAgent
     private Equipment BW_Equipment;
     private bool _isGotEquipmentComponent;
 
+    // Для звука относительно него
+    private PlayerAgent player;
 
     protected override void Awake()
     {
@@ -242,8 +244,7 @@ public abstract class BaseWarriorAgent : BaseAgent
 
         FixedHP = Health;
 
-        // Рост агента
-        Debug.Log($"{transform.root.name}: {AgentHeight} см");
+        player = FindAnyObjectByType<PlayerAgent>();
     }
 
     protected string CurrentAnimName = string.Empty;
@@ -296,7 +297,7 @@ public abstract class BaseWarriorAgent : BaseAgent
             victim.AttackedBy?.Invoke(attackCollisionData.Attacker);
 
             // Обработка звука удара
-            victim.PlaySound(SoundLibrary.SwordSlash);
+            victim.PlaySound(SoundLibrary.GetRandom(SoundLibrary.SwordSlash), this.GetSoundVolumeFromDistance(player, SoundLibrary.SoundType.SwordSlash));
             SoundLibrary.Emit(SoundLibrary.SoundType.SwordSlash, attackCollisionData.Attacker);
         }
     }
@@ -365,7 +366,7 @@ public abstract class BaseWarriorAgent : BaseAgent
         if (reboundTrigger != null)
         {
             Animator.SetTrigger(reboundTrigger);
-            this.PlaySound(SoundLibrary.GetRandom(SoundLibrary.ShieldBlocks));
+            this.PlaySound(SoundLibrary.GetRandom(SoundLibrary.ShieldBlocks), this.GetSoundVolumeFromDistance(player, SoundLibrary.SoundType.ShieldBlock));
             SoundLibrary.Emit(SoundLibrary.SoundType.ShieldBlock, this);
         }
     }

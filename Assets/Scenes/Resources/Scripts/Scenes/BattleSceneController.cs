@@ -1,5 +1,4 @@
-﻿using Mono.Cecil;
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +7,8 @@ public class BattleSceneController : MonoBehaviour
     private PlayerAgent _player;
 
     public RWSoundManager _battleSoundManager;
+
+    public static int AgentsOnTickCountCalls = 0;
 
     [SerializeField] private float _delayAfterDeath = 3f;
     [SerializeField] private float _delayAfterAnyTeamWon = 5f;
@@ -40,6 +41,8 @@ public class BattleSceneController : MonoBehaviour
     private IEnumerator ReturnToMenu(float delayTime)
     {
         yield return new WaitForSecondsRealtime(delayTime);
+        Debug.Log($"Количество вызовов OnTick за бой: {AgentsOnTickCountCalls}");
+        AgentsOnTickCountCalls = 0;
         SceneManager.LoadScene(RWScene.RageOfWarMenu);
     }
 }
