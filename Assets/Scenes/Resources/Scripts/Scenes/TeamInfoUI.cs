@@ -13,7 +13,7 @@ public class TeamInfoUI : MonoBehaviour
     public static readonly List<TeamInfoUI> Teams = new();
 
     /// <summary> Любой слайдер количества бойцов сменил целое значение (для звука). </summary>
-    public static event Action<float> WarriorsCountChanged;
+    public static event Action WarriorsCountChanged;
 
     [SerializeField] private LocalizedText _teamNameLabel;
     [SerializeField] private Image _teamResultColor;
@@ -55,7 +55,7 @@ public class TeamInfoUI : MonoBehaviour
 
     private void OnCountChanged(float _)
     {
-        if (RefreshCountText()) WarriorsCountChanged?.Invoke(WarriorsCount);
+        if (RefreshCountText()) WarriorsCountChanged?.Invoke();
     }
 
     /// <returns> true, если число на экране реально изменилось. </returns>

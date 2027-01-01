@@ -2197,13 +2197,12 @@ GameObject:
   - component: {fileID: 823721381613896324}
   - component: {fileID: 5744057774129976375}
   - component: {fileID: 8603359899421485808}
-  - component: {fileID: -5831115546140864694}
+  - component: {fileID: -5020458251252841194}
   - component: {fileID: 3540871635306405051}
   - component: {fileID: 1145581205901158126}
   - component: {fileID: 6490765159705176349}
   - component: {fileID: 5805235190761203468}
   - component: {fileID: 4762676075186493559}
-  - component: {fileID: -5020458251252841194}
   m_Layer: 3
   m_Name: Player_Agent
   m_TagString: Agent
@@ -2306,7 +2305,7 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &-5831115546140864694
+--- !u!114 &-5020458251252841194
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2315,9 +2314,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6252560077818954308}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a965e105ca884a4baa9d6f0779f1e34, type: 3}
+  m_Script: {fileID: 11500000, guid: c9c2d44725e5d9e4a8dce2ac382f129e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AgentHairSelection
+  m_EditorClassIdentifier: Assembly-CSharp::AgentBodySize
   _agentHairs:
   - {fileID: 2376818422715044876}
   - {fileID: 7333214532091743737}
@@ -2427,19 +2426,6 @@ MonoBehaviour:
   _runSpeedThreshold: 2.8
   _debounceFactor: 0.6
   _minClipWeight: 0.1
---- !u!114 &-5020458251252841194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6252560077818954308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9c2d44725e5d9e4a8dce2ac382f129e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AgentBodySize
-  ResultHeight: 0
 --- !u!1 &6391584771776786602
 GameObject:
   m_ObjectHideFlags: 0

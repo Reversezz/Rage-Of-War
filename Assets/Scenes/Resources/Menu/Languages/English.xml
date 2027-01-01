@@ -35,6 +35,19 @@
 		<Text id="team_settings_text" text="Team settings"/>
 		<Text id="warriors_count_text" text="Fighters Count"/>
 		<Text id="team_color_text" text="Team color:"/>
+
+		<!-- Player character settings -->
+		<Text id="player_appearance_text" text="Customize player appearance"/>
+		<Text id="player_editor_button_text" text="Customize"/>
+		<Text id="player_editor_text" text="Character Editor"/>
+		<Text id="player_editor_hair_text" text="Character Hair"/>
+		<Text id="player_editor_beard_text" text="Character Beard"/>
+		<Text id="player_editor_character_height_text" text="Character Height"/>
+		<Text id="player_editor_hair_color_text" text="Character Hair Color"/>
+		<Text id="player_editor_skin_text" text="Skin"/>
+		<Text id="player_editor_save_button_text" text="Save"/>
+		<Text id="player_editor_bald_text" text="Bald"/>
+		<Text id="player_editor_beardless_text" text="Beardless"/>
 		
 	</Texts>	
 </RWMenu>

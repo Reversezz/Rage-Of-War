@@ -202,8 +202,7 @@ public abstract class BaseWarriorAgent : BaseAgent
     }
     public Vector3 Velocity => _characterController.velocity;
 
-    private int _agentHeight;
-    public int AgentHeight => _agentHeight;
+    public int AgentHeight => TryGetComponent(out AgentAppearance a) ? a.ResultHeight : 0;
 
     private bool IsWon = false;
 
@@ -244,8 +243,7 @@ public abstract class BaseWarriorAgent : BaseAgent
         FixedHP = Health;
 
         // Рост агента
-        if (TryGetComponent(out AgentBodySize agentBodySize))
-        { _agentHeight = AgentHeight; }
+        Debug.Log($"{transform.root.name}: {AgentHeight} см");
     }
 
     protected string CurrentAnimName = string.Empty;

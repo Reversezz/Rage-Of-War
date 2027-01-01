@@ -6,14 +6,14 @@
   </GeneralSettings>
   <GameSettings>
     <MouseSensitivity floatValue="0.5989281" />
-    <ThirdPersonView intValue="100" />
+    <ThirdPersonView intValue="82" />
     <BlockControlMethod strValue="Automatic" />
     <FriendlyDamage boolValue="false" />
   </GameSettings>
   <VolumeSettings>
     <GeneralVolume intValue="70" />
     <EffectsVolume intValue="50" />
-    <MusicVolume intValue="15" />
+    <MusicVolume intValue="10" />
     <ButtonSounds boolValue="true" />
   </VolumeSettings>
 </RWMenu>

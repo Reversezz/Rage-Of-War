@@ -37,10 +37,6 @@ public class MenuSettings : MonoBehaviour
     [SerializeField] private Toggle _buttonSounds;
 
 
-    [Header("Настройки команд")]
-    [SerializeField] private MenuTeamSettings _teamSettings;
-
-
 
     private static MenuSettings Instance;
     private MenuSettings() => Instance = this;
@@ -48,8 +44,6 @@ public class MenuSettings : MonoBehaviour
 
 
     // - - -  НАСТРОЙКИ  - - -
-
-    public MenuTeamSettings TeamSettings => _teamSettings;
 
     public static string LanguageUI
     {

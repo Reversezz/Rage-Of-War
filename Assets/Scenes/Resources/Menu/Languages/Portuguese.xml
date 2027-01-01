@@ -36,5 +36,18 @@
 		<Text id="warriors_count_text" text="Número de combatentes"/>
 		<Text id="team_color_text" text="Cor da equipe:"/>
 
+		<!-- Configurações do personagem do jogador -->
+		<Text id="player_appearance_text" text="Personalizar a aparência do jogador"/>
+		<Text id="player_editor_button_text" text="Personalizar"/>
+		<Text id="player_editor_text" text="Editor de personagem"/>
+		<Text id="player_editor_hair_text" text="Cabelo do personagem"/>
+		<Text id="player_editor_beard_text" text="Barba do personagem"/>
+		<Text id="player_editor_character_height_text" text="Altura do personagem"/>
+		<Text id="player_editor_hair_color_text" text="Cor do cabelo do personagem"/>
+		<Text id="player_editor_skin_text" text="Pele"/>
+		<Text id="player_editor_save_button_text" text="Salvar"/>
+		<Text id="player_editor_bald_text" text="Careca"/>
+		<Text id="player_editor_beardless_text" text="Sem barba"/>
+
 	</Texts>	
 </RWMenu>

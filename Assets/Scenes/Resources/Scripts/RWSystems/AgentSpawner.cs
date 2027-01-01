@@ -27,6 +27,8 @@ public class AgentSpawner : MonoBehaviour
             return;
         }
 
+        int skin = PlayerAppearanceConfig.Load().Skin - 1;
+
         for (int t = 0; t < MatchSettings.Teams.Count; t++)
         {
             MatchSettings.TeamConfig config = MatchSettings.Teams[t];
@@ -40,7 +42,7 @@ public class AgentSpawner : MonoBehaviour
                 bool isPlayerSlot = t == 0 && i == 0 && _playerPrefabList != null;
 
                 BaseWarriorAgent agent = isPlayerSlot
-                    ? Instantiate(_playerPrefabList[Random.Range(0, _playerPrefabList.Count)], position, point.rotation)
+                    ? Instantiate(_playerPrefabList[skin], position, point.rotation)
                     : Instantiate(_agentPrefabList[Random.Range(0, _agentPrefabList.Count)], position, point.rotation);
 
                 agent.SetTeam(config.Material);

@@ -17,10 +17,10 @@ public struct HairColorMaterials
 
     public static Material[] AllHairColorMaterials =
     {
-        _blondeColor, 
-        _russetColor, 
-        _brunetteColor, 
         _blackColor, 
-        _lightBrownColor
+        _blondeColor,        
+        _brunetteColor,        
+        _lightBrownColor,
+        _russetColor    
     };
 }

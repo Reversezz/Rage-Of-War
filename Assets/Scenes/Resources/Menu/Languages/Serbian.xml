@@ -36,5 +36,18 @@
 		<Text id="warriors_count_text" text="Број бораца"/>
 		<Text id="team_color_text" text="Боја тима:"/>
 
+		<!-- Подешавања играчевог лика -->
+		<Text id="player_appearance_text" text="Прилагоди изглед играча"/>
+		<Text id="player_editor_button_text" text="Прилагоди"/>
+		<Text id="player_editor_text" text="Уређивач лика"/>
+		<Text id="player_editor_hair_text" text="Коса лика"/>
+		<Text id="player_editor_beard_text" text="Брада лика"/>
+		<Text id="player_editor_character_height_text" text="Висина лика"/>
+		<Text id="player_editor_hair_color_text" text="Боја косе лика"/>
+		<Text id="player_editor_skin_text" text="Кожа"/>
+		<Text id="player_editor_save_button_text" text="Сачувај"/>
+		<Text id="player_editor_bald_text" text="Ћелав"/>
+		<Text id="player_editor_beardless_text" text="Без браде"/>
+
 	</Texts>	
 </RWMenu>

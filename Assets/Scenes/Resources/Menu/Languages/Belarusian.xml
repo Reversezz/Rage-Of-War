@@ -36,5 +36,18 @@
 		<Text id="warriors_count_text" text="Колькасць байцоў"/>
 		<Text id="team_color_text" text="Колер каманды:"/>
 
+		<!-- Налады персанажа гульца -->
+		<Text id="player_appearance_text" text="Наладзіць знешнасць гульца"/>
+		<Text id="player_editor_button_text" text="Наладзіць"/>
+		<Text id="player_editor_text" text="Рэдактар персанажа"/>
+		<Text id="player_editor_hair_text" text="Валасы персанажа"/>
+		<Text id="player_editor_beard_text" text="Барада персанажа"/>
+		<Text id="player_editor_character_height_text" text="Рост персанажа"/>
+		<Text id="player_editor_hair_color_text" text="Колер валасоў персанажа"/>
+		<Text id="player_editor_skin_text" text="Скін"/>
+		<Text id="player_editor_save_button_text" text="Захаваць"/>
+		<Text id="player_editor_bald_text" text="Лысы"/>
+		<Text id="player_editor_beardless_text" text="Без барады"/>
+
 	</Texts>	
 </RWMenu>

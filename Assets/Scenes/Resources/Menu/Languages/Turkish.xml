@@ -36,5 +36,18 @@
 		<Text id="warriors_count_text" text="Savaşçı Sayısı"/>
 		<Text id="team_color_text" text="Takım rengi:"/>
 
+		<!-- Oyuncu karakteri ayarları -->
+		<Text id="player_appearance_text" text="Oyuncu görünümünü özelleştir"/>
+		<Text id="player_editor_button_text" text="Özelleştir"/>
+		<Text id="player_editor_text" text="Karakter Düzenleyici"/>
+		<Text id="player_editor_hair_text" text="Karakter Saçı"/>
+		<Text id="player_editor_beard_text" text="Karakter Sakalı"/>
+		<Text id="player_editor_character_height_text" text="Karakter Boyu"/>
+		<Text id="player_editor_hair_color_text" text="Karakter Saç Rengi"/>
+		<Text id="player_editor_skin_text" text="Ten"/>
+		<Text id="player_editor_save_button_text" text="Kaydet"/>
+		<Text id="player_editor_bald_text" text="Kel"/>
+		<Text id="player_editor_beardless_text" text="Sakalsız"/>
+
 	</Texts>	
 </RWMenu>

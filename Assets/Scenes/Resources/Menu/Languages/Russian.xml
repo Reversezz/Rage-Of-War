@@ -35,6 +35,19 @@
 		<Text id="team_settings_text" text="Настройка команд"/>
 		<Text id="warriors_count_text" text="Количество бойцов"/>
 		<Text id="team_color_text" text="Цвет команды:"/>	
+		
+		<!-- Настройки персонажа игрока -->
+		<Text id="player_appearance_text" text="Настроить внешность игрока"/>
+		<Text id="player_editor_button_text" text="Настроить"/>
+		<Text id="player_editor_text" text="Редактор персонажа"/>
+		<Text id="player_editor_hair_text" text="Волосы персонажа"/>
+		<Text id="player_editor_beard_text" text="Борода персонажа"/>		
+		<Text id="player_editor_character_height_text" text="Рост персонажа"/>
+		<Text id="player_editor_hair_color_text" text="Цвет волос персонажа"/>
+		<Text id="player_editor_skin_text" text="Скин"/>
+		<Text id="player_editor_save_button_text" text="Сохранить"/>
+		<Text id="player_editor_bald_text" text="Лысый"/>
+		<Text id="player_editor_beardless_text" text="Безбородый"/>
 
 	</Texts>	
 </RWMenu>

@@ -1963,15 +1963,14 @@ GameObject:
   m_Component:
   - component: {fileID: 3792449459219039376}
   - component: {fileID: 7080028480034987754}
-  - component: {fileID: -3608796844582012500}
   - component: {fileID: 4152700542191872206}
+  - component: {fileID: 4090277638327172778}
   - component: {fileID: 1980480036425449025}
   - component: {fileID: 3133223729187812378}
   - component: {fileID: 3183815011230867185}
   - component: {fileID: 3305594757622260007}
   - component: {fileID: 5078518408415663357}
   - component: {fileID: 418335888403893505}
-  - component: {fileID: 4090277638327172778}
   m_Layer: 3
   m_Name: AI_Agent4
   m_TagString: Agent
@@ -2019,39 +2018,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &-3608796844582012500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4605682805331975722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a965e105ca884a4baa9d6f0779f1e34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AgentHairSelection
-  _agentHairs:
-  - {fileID: 8447087728092108256}
-  - {fileID: 883488995587623029}
-  - {fileID: 7047552714347250385}
-  - {fileID: 4896900384282992181}
-  - {fileID: 4624318609453648452}
-  - {fileID: 864650764395539607}
-  - {fileID: 8217442222957096832}
-  - {fileID: 8733533991016811417}
-  - {fileID: 5670768591894543655}
-  - {fileID: 8529214012728575389}
-  _agentBeards:
-  - {fileID: 6915272583568711259}
-  - {fileID: 664935403290352234}
-  - {fileID: 1314912046813520273}
-  - {fileID: 4621837178289091229}
-  - {fileID: 3384753345448168611}
-  - {fileID: 4722138799153652655}
-  - {fileID: 926113477777941117}
-  - {fileID: 3130283722341143996}
-  - {fileID: 765585270817302385}
 --- !u!143 &4152700542191872206
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2077,6 +2043,39 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.92, z: 0}
+--- !u!114 &4090277638327172778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605682805331975722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9c2d44725e5d9e4a8dce2ac382f129e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AgentBodySize
+  _agentHairs:
+  - {fileID: 8447087728092108256}
+  - {fileID: 883488995587623029}
+  - {fileID: 7047552714347250385}
+  - {fileID: 4896900384282992181}
+  - {fileID: 4624318609453648452}
+  - {fileID: 864650764395539607}
+  - {fileID: 8217442222957096832}
+  - {fileID: 8733533991016811417}
+  - {fileID: 5670768591894543655}
+  - {fileID: 8529214012728575389}
+  _agentBeards:
+  - {fileID: 6915272583568711259}
+  - {fileID: 664935403290352234}
+  - {fileID: 1314912046813520273}
+  - {fileID: 4621837178289091229}
+  - {fileID: 3384753345448168611}
+  - {fileID: 4722138799153652655}
+  - {fileID: 926113477777941117}
+  - {fileID: 3130283722341143996}
+  - {fileID: 765585270817302385}
 --- !u!114 &1980480036425449025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2189,19 +2188,6 @@ MonoBehaviour:
   _runSpeedThreshold: 2.8
   _debounceFactor: 0.6
   _minClipWeight: 0.1
---- !u!114 &4090277638327172778
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4605682805331975722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9c2d44725e5d9e4a8dce2ac382f129e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AgentBodySize
-  ResultHeight: 0
 --- !u!1 &4692033908793421094
 GameObject:
   m_ObjectHideFlags: 0

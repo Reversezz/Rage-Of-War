@@ -47,7 +47,15 @@ public class MenuController : MonoBehaviour
 
         // Подписки (настройка команды)
         TeamInfoUI.WarriorsCountChanged += OnWarriorsCountChanged;
+
+        // Подписки (настройки персонажа игрока)
+        PlayerEditor.HeightNumChanged += OnHeightNumChanged;
+        PlayerEditor.SkinNumChanged += OnSkinNumChanged;
+        PlayerEditor.HairsNumChanged += OnHairsNumChanged;
+        PlayerEditor.BeardsNumChanged += OnBeardsNumChanged;
+        PlayerEditor.HairColorsNumChanged += OnHairColorsNumChanged;
     }
+        
 
     private void OnDestroy()
     {
@@ -138,7 +146,13 @@ public class MenuController : MonoBehaviour
         MenuSettings.MusicVolumeUIValue = ((int)value).ToString();
     }
 
-    public void OnWarriorsCountChanged(float value) => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+    public void OnWarriorsCountChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+
+    public void OnHairColorsNumChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+    public void OnBeardsNumChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+    public void OnHairsNumChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+    public void OnSkinNumChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
+    public void OnHeightNumChanged() => PlaySliderSoundSafely(SoundLibrary.SliderMoveSound);
 
 
     // Методы обработчики

@@ -36,5 +36,18 @@
 		<Text id="warriors_count_text" text="Кількість бійців"/>
 		<Text id="team_color_text" text="Колір команди:"/>
 
+		<!-- Налаштування персонажа гравця -->
+		<Text id="player_appearance_text" text="Налаштувати зовнішність гравця"/>
+		<Text id="player_editor_button_text" text="Налаштувати"/>
+		<Text id="player_editor_text" text="Редактор персонажа"/>
+		<Text id="player_editor_hair_text" text="Волосся персонажа"/>
+		<Text id="player_editor_beard_text" text="Борода персонажа"/>
+		<Text id="player_editor_character_height_text" text="Зріст персонажа"/>
+		<Text id="player_editor_hair_color_text" text="Колір волосся персонажа"/>
+		<Text id="player_editor_skin_text" text="Шкіра"/>
+		<Text id="player_editor_save_button_text" text="Зберегти"/>
+		<Text id="player_editor_bald_text" text="Лисий"/>
+		<Text id="player_editor_beardless_text" text="Без бороди"/>
+
 	</Texts>	
 </RWMenu>
